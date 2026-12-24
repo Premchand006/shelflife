@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+# Downloaded datasets: fetched by `shelflife fetch`, never committed
+data/raw/
+runs/
+*.duckdb
+*.duckdb.wal
+.streamlit/secrets.toml

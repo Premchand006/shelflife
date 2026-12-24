@@ -1,0 +1,146 @@
+{
+  "original (no gate errors)": {
+    "table": [
+      {
+        "rechecks": 0,
+        "approved": 4152,
+        "false_rate": 0.577,
+        "real_kept": 1.0
+      },
+      {
+        "rechecks": 1,
+        "approved": 2217,
+        "false_rate": 0.466,
+        "real_kept": 0.673
+      },
+      {
+        "rechecks": 2,
+        "approved": 1466,
+        "false_rate": 0.381,
+        "real_kept": 0.516
+      },
+      {
+        "rechecks": 3,
+        "approved": 1000,
+        "false_rate": 0.33,
+        "real_kept": 0.381
+      }
+    ],
+    "false_rate_ci95": [
+      0.54,
+      0.616
+    ],
+    "per_chip": {
+      "ibm_marrakesh": 0.602,
+      "ibm_kingston": 0.55
+    }
+  },
+  "with gate errors": {
+    "table": [
+      {
+        "rechecks": 0,
+        "approved": 4159,
+        "false_rate": 0.551,
+        "real_kept": 1.0
+      },
+      {
+        "rechecks": 1,
+        "approved": 2336,
+        "false_rate": 0.481,
+        "real_kept": 0.649
+      },
+      {
+        "rechecks": 2,
+        "approved": 1532,
+        "false_rate": 0.416,
+        "real_kept": 0.479
+      },
+      {
+        "rechecks": 3,
+        "approved": 1051,
+        "false_rate": 0.379,
+        "real_kept": 0.349
+      }
+    ],
+    "false_rate_ci95": [
+      0.501,
+      0.597
+    ],
+    "per_chip": {
+      "ibm_marrakesh": 0.584,
+      "ibm_kingston": 0.52
+    }
+  },
+  "with gate errors, deeper circuit": {
+    "table": [
+      {
+        "rechecks": 0,
+        "approved": 4148,
+        "false_rate": 0.526,
+        "real_kept": 1.0
+      },
+      {
+        "rechecks": 1,
+        "approved": 2486,
+        "false_rate": 0.45,
+        "real_kept": 0.695
+      },
+      {
+        "rechecks": 2,
+        "approved": 1756,
+        "false_rate": 0.387,
+        "real_kept": 0.547
+      },
+      {
+        "rechecks": 3,
+        "approved": 1285,
+        "false_rate": 0.351,
+        "real_kept": 0.424
+      }
+    ],
+    "false_rate_ci95": [
+      0.482,
+      0.569
+    ],
+    "per_chip": {
+      "ibm_marrakesh": 0.564,
+      "ibm_kingston": 0.492
+    }
+  },
+  "with gate errors, picks share <=5 qubits": {
+    "table": [
+      {
+        "rechecks": 0,
+        "approved": 2916,
+        "false_rate": 0.571,
+        "real_kept": 1.0
+      },
+      {
+        "rechecks": 1,
+        "approved": 1487,
+        "false_rate": 0.463,
+        "real_kept": 0.638
+      },
+      {
+        "rechecks": 2,
+        "approved": 925,
+        "false_rate": 0.392,
+        "real_kept": 0.449
+      },
+      {
+        "rechecks": 3,
+        "approved": 627,
+        "false_rate": 0.33,
+        "real_kept": 0.336
+      }
+    ],
+    "false_rate_ci95": [
+      0.521,
+      0.62
+    ],
+    "per_chip": {
+      "ibm_marrakesh": 0.623,
+      "ibm_kingston": 0.524
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "reference": 0.1004,
+  "mean_gap": {
+    "1.0": 0.0297,
+    "2.0": 0.0758,
+    "2.5": 0.0952,
+    "3.0": 0.1126,
+    "3.5": 0.1285,
+    "4.0": 0.1431
+  },
+  "chosen_cz_scale": 2.5,
+  "per_circuit": {
+    "ghz-3": -0.002,
+    "ghz-5": 0.008,
+    "ghz-8": 0.024,
+    "bv-4": 0.022,
+    "bv-6": 0.048,
+    "bv-8": 0.058,
+    "grover-3": 0.13,
+    "grover-4": 0.215,
+    "grover-5": 0.158,
+    "qft-3": 0.046,
+    "qft-5": 0.157,
+    "qft-7": 0.277
+  },
+  "per_chip": {
+    "ibm_marrakesh": 0.1052,
+    "ibm_kingston": 0.0851
+  },
+  "faults": {
+    "cz_scale": 2.5,
+    "readout_scale": 1.0,
+    "edge_spread": 0.5,
+    "drift_spread": 0.25,
+    "drift_memory": 0.9,
+    "over_rotation": 0.03,
+    "crosstalk": 0.03
+  }
+}

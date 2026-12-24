@@ -1,0 +1,13 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "planner",
+ "tag": "0",
+ "prompt": "Circuit: bv-6, 6 qubits. Budget: 300000 shots. The search tries 200 versions. A shortlist of 10 goes to a sceptic, whose tests cost 2048 shots each. Survivors go to a Judge, who needs roughly 8,000 to 30,000 shots per claim to confirm a gain of 5 to 3 points. Choose how many finalists (3 to 8) and how many sceptic tests (8 to 40).",
+ "reply": {
+  "finalists": 5,
+  "skeptic_tests": 20,
+  "goal": "Search 200 bv-6 versions within 300,000 shots: shortlist 10, run 20 sceptic tests (2 per shortlisted candidate, 40,960 shots), send 5 survivors to the Judge (at most 150,000 shots at 30k each), leaving about 109,000 shots as headroom for the search itself."
+ },
+ "paid": false,
+ "est_cost_usd": 0.0010624
+}
