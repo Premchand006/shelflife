@@ -141,3 +141,13 @@ def test_a_qiskit_crash_costs_one_try_not_the_run(hist, monkeypatch):
     monkeypatch.setattr(circuits, "_compile", lambda *a: (_ for _ in ()).throw(KeyboardInterrupt()))
     with pytest.raises(KeyboardInterrupt):  # a user's Ctrl+C still works
         Agent(Settings(**{**SMALL, "seed": 6}), hist)
+
+
+def test_shell_wrappers_for_claude_are_skipped(monkeypatch, tmp_path):
+    from shelflife import llm
+    monkeypatch.setattr(llm.Path, "home", lambda: tmp_path)
+    monkeypatch.setenv("SHELFLIFE_CLAUDE", "C:/x/claude.cmd")
+    with pytest.raises(LLMError):
+        llm.find_claude()
+    monkeypatch.setenv("SHELFLIFE_CLAUDE", "C:/x/claude.exe")
+    assert llm.find_claude() == "C:/x/claude.exe"

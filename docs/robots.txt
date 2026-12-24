@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://premchand006.github.io/shelflife/sitemap.xml

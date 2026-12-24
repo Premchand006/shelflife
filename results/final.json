@@ -1,0 +1,312 @@
+{
+ "searches": 149,
+ "searches_planned": 150,
+ "shelf_life_days": 2,
+ "targets": {
+  "false_claims_at_most": 0.1,
+  "real_wins_kept_at_least": 0.4,
+  "true_at_expiry_at_least": 0.9
+ },
+ "variants": {
+  "main": {
+   "published": {
+    "approved": 30,
+    "false_approved": 28,
+    "false_rate": 0.9333333333333333,
+    "false_ci95": [
+     0.844,
+     1.0
+    ],
+    "real": 83,
+    "real_kept": 0.024096385542168676,
+    "real_kept_ci95": [
+     0.0,
+     0.07
+    ]
+   },
+   "recheck": {
+    "approved": 9,
+    "false_approved": 7,
+    "false_rate": 0.7777777777777778,
+    "false_ci95": [
+     0.5,
+     1.0
+    ],
+    "real": 83,
+    "real_kept": 0.024096385542168676,
+    "real_kept_ci95": [
+     0.0,
+     0.069
+    ]
+   },
+   "retest": {
+    "approved": 54,
+    "false_approved": 3,
+    "false_rate": 0.05555555555555555,
+    "false_ci95": [
+     0.0,
+     0.172
+    ],
+    "real": 85,
+    "real_kept": 0.6,
+    "real_kept_ci95": [
+     0.361,
+     0.753
+    ]
+   },
+   "shelflife": {
+    "approved": 43,
+    "false_approved": 0,
+    "false_rate": 0.0,
+    "false_ci95": [
+     0.0,
+     0.185
+    ],
+    "real": 83,
+    "real_kept": 0.5180722891566265,
+    "real_kept_ci95": [
+     0.317,
+     0.646
+    ]
+   },
+   "certificates": {
+    "issued": 43,
+    "searches_with_one": 18,
+    "true_at_expiry": 0.9534883720930233,
+    "true_at_expiry_ci95": [
+     0.871,
+     1.0
+    ],
+    "overstated": 0,
+    "median_lifetime": 14,
+    "share_lasting_14_days": 0.7441860465116279,
+    "survival": [
+     1.0,
+     1.0,
+     0.953,
+     0.953,
+     0.953,
+     0.907,
+     0.837,
+     0.837,
+     0.791,
+     0.791,
+     0.791,
+     0.791,
+     0.791,
+     0.744,
+     0.744
+    ]
+   }
+  },
+  "judged_only": {
+   "published": {
+    "approved": 30,
+    "false_approved": 28,
+    "false_rate": 0.9333333333333333,
+    "false_ci95": [
+     0.848,
+     1.0
+    ],
+    "real": 82,
+    "real_kept": 0.024390243902439025,
+    "real_kept_ci95": [
+     0.0,
+     0.074
+    ]
+   },
+   "recheck": {
+    "approved": 9,
+    "false_approved": 7,
+    "false_rate": 0.7777777777777778,
+    "false_ci95": [
+     0.5,
+     1.0
+    ],
+    "real": 82,
+    "real_kept": 0.024390243902439025,
+    "real_kept_ci95": [
+     0.0,
+     0.072
+    ]
+   },
+   "retest": {
+    "approved": 54,
+    "false_approved": 3,
+    "false_rate": 0.05555555555555555,
+    "false_ci95": [
+     0.0,
+     0.171
+    ],
+    "real": 85,
+    "real_kept": 0.6,
+    "real_kept_ci95": [
+     0.364,
+     0.752
+    ]
+   },
+   "shelflife": {
+    "approved": 46,
+    "false_approved": 0,
+    "false_rate": 0.0,
+    "false_ci95": [
+     0.0,
+     0.185
+    ],
+    "real": 82,
+    "real_kept": 0.5609756097560976,
+    "real_kept_ci95": [
+     0.356,
+     0.692
+    ]
+   },
+   "certificates": {
+    "issued": 46,
+    "searches_with_one": 18,
+    "true_at_expiry": 0.9565217391304348,
+    "true_at_expiry_ci95": [
+     0.886,
+     1.0
+    ],
+    "overstated": 0,
+    "median_lifetime": 14,
+    "share_lasting_14_days": 0.717391304347826,
+    "survival": [
+     1.0,
+     1.0,
+     0.957,
+     0.957,
+     0.957,
+     0.913,
+     0.848,
+     0.848,
+     0.848,
+     0.826,
+     0.804,
+     0.804,
+     0.804,
+     0.783,
+     0.717
+    ]
+   }
+  },
+  "small_budget": {
+   "published": {
+    "approved": 30,
+    "false_approved": 28,
+    "false_rate": 0.9333333333333333,
+    "false_ci95": [
+     0.844,
+     1.0
+    ],
+    "real": 81,
+    "real_kept": 0.024691358024691357,
+    "real_kept_ci95": [
+     0.0,
+     0.073
+    ]
+   },
+   "recheck": {
+    "approved": 9,
+    "false_approved": 7,
+    "false_rate": 0.7777777777777778,
+    "false_ci95": [
+     0.5,
+     1.0
+    ],
+    "real": 81,
+    "real_kept": 0.024691358024691357,
+    "real_kept_ci95": [
+     0.0,
+     0.074
+    ]
+   },
+   "retest": {
+    "approved": 54,
+    "false_approved": 4,
+    "false_rate": 0.07407407407407407,
+    "false_ci95": [
+     0.0,
+     0.208
+    ],
+    "real": 85,
+    "real_kept": 0.5882352941176471,
+    "real_kept_ci95": [
+     0.349,
+     0.752
+    ]
+   },
+   "shelflife": {
+    "approved": 22,
+    "false_approved": 0,
+    "false_rate": 0.0,
+    "false_ci95": [
+     0.0,
+     0.369
+    ],
+    "real": 81,
+    "real_kept": 0.2716049382716049,
+    "real_kept_ci95": [
+     0.075,
+     0.423
+    ]
+   },
+   "certificates": {
+    "issued": 22,
+    "searches_with_one": 8,
+    "true_at_expiry": 0.9545454545454546,
+    "true_at_expiry_ci95": [
+     0.889,
+     1.0
+    ],
+    "overstated": 0,
+    "median_lifetime": 14,
+    "share_lasting_14_days": 0.7727272727272727,
+    "survival": [
+     1.0,
+     0.955,
+     0.955,
+     0.955,
+     0.818,
+     0.818,
+     0.818,
+     0.818,
+     0.818,
+     0.818,
+     0.818,
+     0.818,
+     0.818,
+     0.773,
+     0.773
+    ]
+   }
+  }
+ },
+ "table": [
+  {
+   "Method": "Trust today's published data",
+   "Approved": 30,
+   "False claims": "93% (84–100%)",
+   "Real wins kept": "2% (0–7%)"
+  },
+  {
+   "Method": "Published data, 3 daily rechecks",
+   "Approved": 9,
+   "False claims": "78% (50–100%)",
+   "Real wins kept": "2% (0–7%)"
+  },
+  {
+   "Method": "Daily retests, same shots",
+   "Approved": 54,
+   "False claims": "6% (0–17%)",
+   "Real wins kept": "60% (36–75%)"
+  },
+  {
+   "Method": "ShelfLife",
+   "Approved": 43,
+   "False claims": "0% (0–18%)",
+   "Real wins kept": "52% (32–65%)"
+  }
+ ],
+ "headline": "On ibm_fez, a chip held back until the final run, 149 searches gave 43 approved claims. 0 of them were false, and 52% of real wins were kept. 95% were still true at their 2-day expiry date. Ranges are 95% intervals."
+}

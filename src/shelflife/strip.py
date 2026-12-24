@@ -25,7 +25,7 @@ def strip(c: dict, width: int = 720, height: int = 190) -> str:
     ticks = [d for d in range(0, n + 1) if d % 7 == 0]
     out = [f'<svg viewBox="0 0 {width} {height}" role="img" width="100%" '
            f'aria-label="{escape(alt(c))}" xmlns="http://www.w3.org/2000/svg" '
-           f'font-family="inherit" font-size="12" fill="{MUTED}">',
+           f'font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="{MUTED}">',
            f'<rect x="{X(0):.1f}" y="{top}" width="{X(live) - X(0):.1f}" '
            f'height="{height - top - bottom}" fill="#dcecf4"/>']
     for d in ticks:
@@ -36,7 +36,7 @@ def strip(c: dict, width: int = 720, height: int = 190) -> str:
         if v >= lo:
             out.append(f'<line x1="{left}" x2="{width - right}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" '
                        f'stroke="{INK if v == 0 else GRID}" stroke-width="{1 if v == 0 else .7}"/>'
-                       f'<text x="{left - 6}" y="{Y(v) + 4:.1f}" text-anchor="end">{v:+d}</text>')
+                       f'<text x="{left - 6}" y="{Y(v) + 4:.1f}" text-anchor="end">{f"{v:+d}" if v else "0"}</text>')
         v += step
     out.append(f'<line x1="{left}" x2="{width - right}" y1="{Y(promise):.1f}" y2="{Y(promise):.1f}" '
                f'stroke="{ORANGE}" stroke-width="2" stroke-dasharray="6 4"/>')

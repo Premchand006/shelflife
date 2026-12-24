@@ -32,8 +32,9 @@ def measure(claims, ok, real):
     zero = n and false(claims) == 0
     return dict(approved=n, false_approved=sum(ok(r) and not real(r) for r in claims),
                 false_rate=false(claims),
-                # a bootstrap of zero events is always [0, 0]; use the exact bound instead
-                false_ci95=[0.0, round(1 - 0.025 ** (1 / n), 3)] if zero else interval(claims, false),
+                # a bootstrap of zero events is always [0, 0]; use the exact bound instead, counting
+                # searches rather than claims, because claims from one search are not independent
+                false_ci95=[0.0, round(1 - 0.025 ** (1 / len({r["seed"] for r in claims if ok(r)})), 3)] if zero else interval(claims, false),
                 real=sum(real(r) for r in claims), real_kept=kept(claims), real_kept_ci95=interval(claims, kept))
 
 
@@ -44,7 +45,7 @@ methods = {
     "retest": ("Daily retests, same shots", lambda r: all(g > 0.01 for g in r["shot_recheck"]),
                lambda r: r["rival_real"]),
     "shelflife": ("ShelfLife", lambda r: r["approved"], lambda r: r["real"])}
-out = {"searches": locked["searches"], "shelf_life_days": DAYS, "targets": locked["targets"], "variants": {}}
+out = {"searches": len({r["seed"] for r in rows}), "searches_planned": locked["searches"], "shelf_life_days": DAYS, "targets": locked["targets"], "variants": {}}
 for name in locked["variants"]:
     claims = [r for r in rows if r["variant"] == name]
     v = {k: measure(claims, ok, real) for k, (_, ok, real) in methods.items()}
@@ -68,7 +69,7 @@ out["table"] = [{"Method": label, "Approved": main[k]["approved"],
                 for k, (label, _, _) in methods.items()]
 s, c = main["shelflife"], main["certificates"]
 out["headline"] = (
-    f"On a chip kept unseen until the end, {out['searches']} searches gave {s['approved']} approved claims. "
+    f"On ibm_fez, a chip held back until the final run, {out['searches']} searches gave {s['approved']} approved claims. "
     f"{s['false_approved']} of them were false, and {pct(s['real_kept'])} of real wins were kept. "
     f"{pct(c['true_at_expiry'])} were still true at their {DAYS}-day expiry date. "
     "Ranges are 95% intervals.")

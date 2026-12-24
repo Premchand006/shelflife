@@ -37,7 +37,9 @@ class MissingReply(LLMError):
 
 
 def find_claude() -> str:
-    if path := os.environ.get("SHELFLIFE_CLAUDE") or shutil.which("claude"):
+    path = os.environ.get("SHELFLIFE_CLAUDE") or shutil.which("claude")
+    # a Windows .cmd or .ps1 wrapper passes arguments through a shell that mangles JSON
+    if path and Path(path).suffix.lower() not in (".cmd", ".bat", ".ps1"):
         return path
     pattern = "anthropic.claude-code-*/resources/native-binary/claude*"
     found = sorted((Path.home() / ".vscode" / "extensions").glob(pattern),

@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from shelflife.strip import LOOK, story, strip
+from shelflife.strip import LOOK, alt, story, strip
 
 HERE = Path(__file__).parent
 st.set_page_config(page_title="ShelfLife certificates", page_icon="🗓", layout="centered")
@@ -49,10 +49,10 @@ a.metric("Promised gain", f"{100 * c['gain_lower_bound']:.1f} points",
 b.metric("Shelf life", f"{c['shelf_life']} days", help="Forecast from how long earlier claims lasted.")
 d.metric("Versions tried", c["versions_tried"], help="More tries demand stronger proof.")
 
-st.html(strip(c))
+st.image(strip(c), width="stretch", alt=alt(c))
 st.caption("Blue line: the true gain, in percentage points, which the agent never sees. Dashed orange line: "
            "the promise. Shaded: days the certificate was valid. Dots are retests, rings are renewals, "
-           "a cross is a cancellation and a square is an expiry. Hover over a mark for the reason.")
+           "a cross is a cancellation and a square is an expiry. The reasons are listed below.")
 
 with st.expander("Everything that happened, with reasons"):
     st.dataframe(pd.DataFrame([{"Day": e["day"] - c["issued_day"], "Event": e["kind"], "Reason": e["reason"]}

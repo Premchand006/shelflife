@@ -1,4 +1,4 @@
-"""Follow every certificate from a fixed set of searches for four weeks.
+"""Follow every certificate from a fixed set of searches for 27 days.
 
 Nothing is hand-picked: all certificates issued by these searches appear on the dashboard.
 """
@@ -15,7 +15,7 @@ from shelflife.shelf import issue
 from shelflife.watch import step
 from shelflife.world import Lab
 
-FOLLOW = 28
+FOLLOW = 27  # the 13-renewal cap falls on day 28
 NAMES = {"ghz": "GHZ", "bv": "Bernstein-Vazirani", "qft": "QFT round trip"}
 
 
