@@ -1,0 +1,13 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "planner",
+ "tag": "9002",
+ "prompt": "Circuit: bv-4, 4 qubits. Budget: 300000 shots. The search tries 200 versions. A shortlist of 10 goes to a sceptic, whose tests cost 2048 shots each. Survivors go to a Judge, who needs roughly 8,000 to 30,000 shots per claim to confirm a gain of 5 to 3 points. Choose how many finalists (3 to 8) and how many sceptic tests (8 to 40).",
+ "reply": {
+  "finalists": 4,
+  "skeptic_tests": 20,
+  "goal": "Plan for bv-4 (4 qubits, 300000-shot budget, 200 versions): shortlist 10 goes to the sceptic at 2048 shots per test (20 tests = 40960 shots, two per candidate). Four finalists go to the Judge at up to 30000 shots per claim (worst case 120000 shots). Worst-case sceptic plus Judge spend is about 160960 shots, leaving about 139000 shots for the 200-version search (roughly 700 shots per version)."
+ },
+ "paid": false,
+ "est_cost_usd": 0.0008467100000000001
+}

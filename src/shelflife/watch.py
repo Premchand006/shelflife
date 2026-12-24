@@ -15,11 +15,11 @@ from .world import Lab, Runnable
 
 @dataclass(frozen=True)
 class WatchRules:
-    every: int = 2  # days between retests
+    every: int = 1  # days between retests
     shots: int = 8192  # per circuit per retest
     batch_shots: int = 16
     cancel_error: float = 0.05  # chance that one retest cancels a claim that still holds
-    renewals: int = 3
+    renewals: int = 13
 
 
 def broken_parts(cert: Certificate, snap: Snapshot) -> list[str]:

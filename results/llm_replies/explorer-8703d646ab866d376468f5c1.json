@@ -1,0 +1,312 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "explorer",
+ "tag": "9001/2",
+ "prompt": "Circuit ghz-8, 8 qubits:\nOPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[8];\nh q[0];\ncx q[0],q[1];\ncx q[1],q[2];\ncx q[2],q[3];\ncx q[3],q[4];\ncx q[4],q[5];\ncx q[5],q[6];\ncx q[6],q[7];\n\nCouplings with cz error (units of 1e-4):\n9-10:14 10-11:19 13-14:16 14-15:14 15-19:12 19-35:19 33-34:16 34-35:24 43-44:29 44-45:26 53-54:15 54-55:20 86-87:38 87-88:53 87-97:30 91-98:22 97-107:19 98-111:142 103-104:26 104-105:26 105-106:36 106-107:36 107-108:34 108-109:33 109-110:15 109-118:30 110-111:126 123-136:38 136-143:28 153-154:54 154-155:25\n\nQubits with readout error (units of 1e-3):\n9:25 10:13 11:8 13:7 14:3 15:5 19:10 33:12 34:9 35:5 43:38 44:5 45:18 53:6 54:2 55:50 86:4 87:7 88:21 91:10 97:13 98:6 103:21 104:3 105:31 106:30 107:4 108:19 109:6 110:12 111:16 118:16 123:6 136:13 143:13 153:9 154:8 155:6\n\nBest so far (estimated success):\n[11, 12, 13, 14, 15, 19, 35, 34] level 3 none -> 0.9154\n[11, 12, 13, 14, 15, 19, 35, 34] level 1 none -> 0.9154\n[11, 12, 13, 14, 15, 19, 35, 34] level 3 prune -> 0.9154\n[11, 12, 13, 14, 15, 19, 35, 34] level 3 inverse -> 0.9154\n[11, 12, 13, 14, 15, 19, 35, 34] level 1 commute -> 0.9154\n\nGive exactly 20 different ideas. Each layout needs exactly 8 qubits. Prefer placing logical qubits that interact on coupled physical qubits, with low error. Try several regions of the chip. Keep each 'why' under 8 words.",
+ "reply": {
+  "ideas": [
+   {
+    "layout": [
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Lowest-error chain, every CX on direct coupling"
+   },
+   {
+    "layout": [
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110
+    ],
+    "level": 1,
+    "rewrite": "prune",
+    "why": "Same low-error chain, lighter optimization level"
+   },
+   {
+    "layout": [
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     118
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Chain ending at low-readout qubit 118"
+   },
+   {
+    "layout": [
+     110,
+     109,
+     108,
+     107,
+     106,
+     105,
+     104,
+     103
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Reversed low-error chain, same couplings"
+   },
+   {
+    "layout": [
+     118,
+     109,
+     108,
+     107,
+     106,
+     105,
+     104,
+     103
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Reversed chain starting from qubit 118"
+   },
+   {
+    "layout": [
+     103,
+     104,
+     105,
+     106,
+     107,
+     97,
+     87,
+     86
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Chain turning through 97 into 87 region"
+   },
+   {
+    "layout": [
+     103,
+     104,
+     105,
+     106,
+     107,
+     97,
+     87,
+     86
+    ],
+    "level": 2,
+    "rewrite": "commute",
+    "why": "Turning chain with commute rewrite, mid level"
+   },
+   {
+    "layout": [
+     86,
+     87,
+     97,
+     107,
+     106,
+     105,
+     104,
+     103
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Reverse of turning chain via 97"
+   },
+   {
+    "layout": [
+     103,
+     104,
+     105,
+     106,
+     107,
+     97,
+     87,
+     88
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Turning chain ending at readout-good qubit 88"
+   },
+   {
+    "layout": [
+     88,
+     87,
+     97,
+     107,
+     106,
+     105,
+     104,
+     103
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Reverse chain starting at qubit 88"
+   },
+   {
+    "layout": [
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Shifted chain, includes weak 110-111 link"
+   },
+   {
+    "layout": [
+     111,
+     110,
+     109,
+     108,
+     107,
+     106,
+     105,
+     104
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Reverse of shifted chain, same weak link"
+   },
+   {
+    "layout": [
+     86,
+     87,
+     97,
+     107,
+     108,
+     109,
+     110,
+     111
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Chain through 87-97 then 109-111 region"
+   },
+   {
+    "layout": [
+     111,
+     110,
+     109,
+     108,
+     107,
+     97,
+     87,
+     86
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Reverse of the 86-111 chain"
+   },
+   {
+    "layout": [
+     88,
+     87,
+     97,
+     107,
+     108,
+     109,
+     110,
+     111
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Chain starting at 88, runs to 111"
+   },
+   {
+    "layout": [
+     111,
+     110,
+     109,
+     108,
+     107,
+     97,
+     87,
+     88
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Reverse of 88-111 chain"
+   },
+   {
+    "layout": [
+     91,
+     98,
+     111,
+     110,
+     109,
+     108,
+     107,
+     106
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Uses 91-98 end, costly 98-111 link"
+   },
+   {
+    "layout": [
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     98,
+     91
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Reverse of 91-106 chain, lighter level"
+   },
+   {
+    "layout": [
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     98
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Chain ending at 98, high-error 111-98 link"
+   },
+   {
+    "layout": [
+     98,
+     111,
+     110,
+     109,
+     108,
+     107,
+     106,
+     105
+    ],
+    "level": 2,
+    "rewrite": "none",
+    "why": "Reverse of 98-105 chain, mid level"
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.00378158
+}

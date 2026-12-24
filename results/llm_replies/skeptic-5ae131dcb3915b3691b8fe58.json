@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9002/0",
+ "prompt": "The top 4 claims go to the Judge.\nclaim 0: estimated gain -0.1 points, uncertainty 2.0\nclaim 1: estimated gain +0.0 points, uncertainty 2.1\nclaim 2: estimated gain +0.1 points, uncertainty 2.0\nclaim 3: estimated gain -0.9 points, uncertainty 2.0\nclaim 4: estimated gain -0.8 points, uncertainty 2.1\nclaim 5: estimated gain -0.6 points, uncertainty 2.0\nclaim 6: estimated gain -0.8 points, uncertainty 2.1\nclaim 7: estimated gain -1.8 points, uncertainty 2.0\nclaim 8: estimated gain -1.2 points, uncertainty 2.0\nclaim 9: estimated gain -0.2 points, uncertainty 2.0\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:36-41: affects claims 8(0.4)\nedge:38-49: affects claims 0(0.3)\nedge:41-42: affects claims 8(0.4)\nedge:48-49: affects claims 0(0.4), 1(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4)\nedge:49-50: affects claims 1(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4)\nedge:55-59: affects claims 2(0.2)\nedge:59-75: affects claims 2(0.3)\nedge:97-107: affects claims 7(0.3)\nedge:106-107: affects claims 7(0.4)\nedge:108-109: affects claims 3(0.3)\nedge:109-110: affects claims 3(0.4)\nedge:109-118: affects claims 5(0.5)\nedge:118-129: affects claims 5(0.3)\nedge:148-149: affects claims 1(0.5), 4(0.5)\nedge:149-150: affects claims 1(0.6), 4(0.6), 6(0.6)\nedge:150-151: affects claims 6(0.8)\n\nAlready done: nothing\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:2",
+    "why": "Claim 2 has the highest estimated gain (+0.1) and is one of the claims most likely to be promoted. Testing it directly against the baseline is the most direct check on whether its advantage is real."
+   },
+   {
+    "id": "ab:1",
+    "why": "Claim 1 (+0.0, uncertainty 2.1) is also a promotion candidate with a near-zero gain, so a small hidden error could flip its sign. A direct baseline comparison tests it without relying on coupling estimates."
+   },
+   {
+    "id": "edge:149-150",
+    "why": "This coupling can move claim 1 by 0.6, the largest single hidden-error effect on claim 1 in the list, and it also affects claims 4 and 6. Measuring it shows whether claim 1's apparent gain rests on an error here."
+   },
+   {
+    "id": "edge:48-49",
+    "why": "This coupling moves both claim 1 and claim 2 by 0.4, so one measurement tests two of the top promotion candidates at once. It also affects claims 0 and 3 to 8, which makes it a broad source of hidden error."
+   },
+   {
+    "id": "edge:49-50",
+    "why": "This coupling also moves both claim 1 and claim 2 by 0.4. Together with edge:48-49 it covers the shared hidden errors that could inflate the gains of the two strongest candidates."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.00133369
+}

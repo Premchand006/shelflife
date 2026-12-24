@@ -90,6 +90,7 @@ def summary(rows, recheck_days=3):
     real = np.array([r["real"] for r in rows])
     ok = np.array([r["approved"] for r in rows])
     # simple rechecking approves claims that win today and on the next k days' data
+    rival = np.array([r["rival_real"] for r in rows])
     re = np.array([r["published_gain"] > 0 and all(r["recheck"][:recheck_days]) for r in rows])
     looks = np.array([r["published_gain"] > 0 for r in rows])
     cert = [r for r in rows if r["approved"]]
@@ -98,8 +99,8 @@ def summary(rows, recheck_days=3):
                                real_kept=rate((ok & real).sum(), real.sum())),
                 recheck=dict(approved=int(re.sum()), false_rate=rate((re & ~real).sum(), re.sum()),
                              real_kept=rate((re & real).sum(), real.sum())),
-                shot_recheck=table([all(g > 0 for g in r["shot_recheck"]) for r in rows], real),
-                shot_recheck_min_gain=table([all(g > 0.01 for g in r["shot_recheck"]) for r in rows], real),
+                shot_recheck=table([all(g > 0 for g in r["shot_recheck"]) for r in rows], rival),
+                shot_recheck_min_gain=table([all(g > 0.01 for g in r["shot_recheck"]) for r in rows], rival),
                 no_check=dict(approved=int(looks.sum()), false_rate=rate((looks & ~real).sum(), looks.sum())),
                 overstated=rate(sum(r["overstated"] for r in cert), len(cert)),
                 lifetimes=sorted(r["lifetime"] for r in cert))

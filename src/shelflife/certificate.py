@@ -38,7 +38,8 @@ class Certificate:
     baseline_layout: tuple[int, ...]
     candidate_layout: tuple[int, ...]
     equivalence: str  # verdict returned by the checker
-    gain_lower_bound: float
+    proven_gain: float  # lower bound on the average gain during the test window
+    gain_lower_bound: float  # what is promised until expiry; smaller, to allow for drift
     confidence: float
     versions_tried: int
     issued_day: int
@@ -51,6 +52,8 @@ class Certificate:
             raise ValueError("a certificate must expire after it is issued")
         if self.gain_lower_bound <= 0:
             raise ValueError("a certificate must promise a positive gain")
+        if self.gain_lower_bound > self.proven_gain:
+            raise ValueError("a certificate cannot promise more than was proven")
         if not self.events:
             self.events.append(
                 Event(

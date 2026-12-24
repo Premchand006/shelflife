@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9002/1",
+ "prompt": "The top 4 claims go to the Judge.\nclaim 0: estimated gain +0.1 points, uncertainty 2.0\nclaim 1: estimated gain +0.2 points, uncertainty 0.7\nclaim 2: estimated gain +0.1 points, uncertainty 0.7\nclaim 3: estimated gain -0.9 points, uncertainty 2.0\nclaim 4: estimated gain -1.1 points, uncertainty 2.0\nclaim 5: estimated gain -0.6 points, uncertainty 2.0\nclaim 6: estimated gain -1.1 points, uncertainty 2.0\nclaim 7: estimated gain -1.8 points, uncertainty 2.0\nclaim 8: estimated gain -1.3 points, uncertainty 2.0\nclaim 9: estimated gain -0.2 points, uncertainty 2.0\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:36-41: affects claims 8(0.4)\nedge:38-49: affects claims 0(0.3)\nedge:41-42: affects claims 8(0.4)\nedge:48-49: affects claims 0(0.4), 1(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4)\nedge:49-50: affects claims 1(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4)\nedge:55-59: affects claims 2(0.2)\nedge:59-75: affects claims 2(0.3)\nedge:97-107: affects claims 7(0.3)\nedge:106-107: affects claims 7(0.4)\nedge:108-109: affects claims 3(0.3)\nedge:109-110: affects claims 3(0.4)\nedge:109-118: affects claims 5(0.5)\nedge:118-129: affects claims 5(0.3)\nedge:148-149: affects claims 1(0.5), 4(0.5)\nedge:149-150: affects claims 1(0.6), 4(0.6), 6(0.6)\nedge:150-151: affects claims 6(0.8)\n\nAlready done: ab:2; ab:1; edge:149-150; edge:48-49; edge:49-50\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:9",
+    "why": "Claim 9 is in the top 4 and has uncertainty 2.0 but no edge tests cover it, so only a direct run against the baseline can check it. Its estimated gain is -0.2, so it may not actually beat the baseline."
+   },
+   {
+    "id": "ab:0",
+    "why": "Claim 0 is in the top 4 with uncertainty 2.0 and a gain of only +0.1. A direct run is the most complete check, since the edge tests cover only part of its variance."
+   },
+   {
+    "id": "edge:148-149",
+    "why": "Claim 1 is the top-ranked claim (+0.2) and this coupling can move it by 0.5, which is larger than its estimated gain. If its hidden error is large, the claim's ranking could flip."
+   },
+   {
+    "id": "edge:59-75",
+    "why": "Claim 2 is in the top 4 with a gain of +0.1. This coupling can move it by 0.3, which is enough to erase that gain, so it is a likely source of a false promotion."
+   },
+   {
+    "id": "edge:38-49",
+    "why": "Claim 0 is in the top 4 and this coupling can move it by 0.3 against a +0.1 gain. It checks a hidden error source that the direct run ab:0 may not fully isolate."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.00146389
+}

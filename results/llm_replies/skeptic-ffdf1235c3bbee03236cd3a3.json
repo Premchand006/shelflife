@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9000/2",
+ "prompt": "The top 5 claims go to the Judge.\nclaim 0: estimated gain -0.2 points, uncertainty 0.9\nclaim 1: estimated gain -0.1 points, uncertainty 0.9\nclaim 2: estimated gain -0.2 points, uncertainty 0.9\nclaim 3: estimated gain -0.5 points, uncertainty 0.9\nclaim 4: estimated gain -0.3 points, uncertainty 0.9\nclaim 5: estimated gain -0.6 points, uncertainty 2.1\nclaim 6: estimated gain -0.2 points, uncertainty 2.0\nclaim 7: estimated gain -0.6 points, uncertainty 2.1\nclaim 8: estimated gain -0.2 points, uncertainty 2.0\nclaim 9: estimated gain -0.2 points, uncertainty 2.0\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:17-27: affects claims 5(0.3)\nedge:25-26: affects claims 5(0.4)\nedge:25-37: affects claims 5(0.5)\nedge:26-27: affects claims 5(0.3)\nedge:37-45: affects claims 0(0.5), 2(0.5), 3(0.5), 4(0.5), 5(0.5), 6(0.5), 7(0.5), 8(0.5), 9(0.5)\nedge:45-46: affects claims 0(0.3), 2(0.3), 3(0.3), 4(0.3), 5(0.3), 6(0.3), 7(0.3), 8(0.3), 9(0.3)\nedge:46-47: affects claims 0(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:47-57: affects claims 0(0.3), 2(0.3), 3(0.3), 4(0.3), 5(0.3), 6(0.3), 7(0.3), 8(0.3), 9(0.3)\nedge:87-97: affects claims 3(0.5)\nedge:88-89: affects claims 7(0.4)\nedge:89-90: affects claims 7(0.3)\nedge:90-91: affects claims 7(0.4)\nedge:91-98: affects claims 7(0.5)\nedge:97-107: affects claims 0(0.4), 2(0.4), 3(0.4)\nedge:104-105: affects claims 2(0.4), 9(0.4)\nedge:105-106: affects claims 0(0.4), 2(0.4), 3(0.4), 4(0.4), 6(0.4), 9(0.4)\nedge:105-117: affects claims 0(0.3), 4(0.3)\nedge:106-107: affects claims 0(0.7), 2(0.7), 3(0.6), 4(0.6), 6(0.6), 8(0.6), 9(0.6)\nedge:107-108: affects claims 4(0.5), 6(0.5), 8(0.5), 9(0.5)\nedge:108-109: affects claims 6(0.4), 8(0.4)\nedge:109-110: affects claims 8(0.4)\n\nAlready done: ab:0; edge:106-107; edge:37-45; ab:1; edge:46-47; ab:2; ab:3; ab:4; edge:105-106; edge:97-107\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:6",
+    "why": "Claim 6 has estimated gain -0.2 with uncertainty 2.0, so it is among the most likely to be promoted. A direct test against baseline resolves the whole claim, unlike edge tests that only cover part of its hidden error."
+   },
+   {
+    "id": "ab:8",
+    "why": "Claim 8 has the same -0.2 gain and 2.0 uncertainty, so it is also a strong promotion candidate. Its only measured coupling so far is edge:106-107, so a direct test is still the most decisive check."
+   },
+   {
+    "id": "ab:9",
+    "why": "Claim 9 has the same -0.2 gain and 2.0 uncertainty. Only some of its couplings are measured, and the direct test is the most likely to disprove a false promotion."
+   },
+   {
+    "id": "ab:5",
+    "why": "Claim 5 has a -0.6 gain with 2.1 uncertainty, so a large positive swing could still promote it. Its many unmeasured edges (17-27, 25-26, 25-37, 26-27, 45-46, 47-57) make a direct test more informative than any single edge."
+   },
+   {
+    "id": "ab:7",
+    "why": "Claim 7 has a -0.6 gain with 2.1 uncertainty, the highest uncertainty in the set. Its couplings (88-89, 89-90, 90-91, 91-98) are all unmeasured, so a direct baseline comparison is the best check."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.00173079
+}

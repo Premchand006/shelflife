@@ -44,7 +44,7 @@ class Settings:
     min_window: int = 2
     alpha: float = 0.10
     min_gain: float = 0.01  # one percentage point
-    promise_share: float = 0.5  # promise this share of the proven bound; lasts longer
+    promise_share: float = 0.25  # promise this share of the proven bound, leaving room to drift
     entry_bar: float = 0.01  # believed gain needed to reach the Judge
     count_tries: str = "all"  # all | judged; both valid on fresh data, "all" is stricter
     unseal: bool = False
@@ -357,23 +357,27 @@ class Agent:
         """Always below the proven bound, so the proof covers it with room to drift."""
         return self.s.promise_share * verdict["lower_bound"]
 
-    def certificates(self, state: State, shelf_life: int | None) -> list[Certificate]:
-        """One per approved claim. Without an honest expiry date nothing is issued."""
-        if not shelf_life:
-            return []
+    def qasm(self, v: Version) -> str:
+        return qasm2.dumps(self.compiled(v))
+
+    def certificates(self, state: State, shelf_life) -> list[Certificate]:
+        """One per approved claim. ``shelf_life`` maps a verdict to days, or None when no
+        honest date exists; such claims are not certified."""
         out = []
         for i, v in zip(state["finalists"], state["verdicts"]):
-            if not v["approved"]:
+            days = shelf_life(v) if v["approved"] else None
+            if not days:
                 continue
             x = state["shortlist"][i]
             cand, base = self.compiled(self._version(x)), self.compiled(self.baseline)
             out.append(Certificate(
                 chip=self.s.chip, calibration_date=str(self.snap.date),
-                baseline_qasm=qasm2.dumps(base), candidate_qasm=qasm2.dumps(cand),
+                baseline_qasm=qasm2.dumps(base), candidate_qasm=self.qasm(self._version(x)),
                 baseline_layout=used_qubits(base), candidate_layout=used_qubits(cand),
-                equivalence=x["equivalence"], gain_lower_bound=round(self.promise(v), 6),
+                equivalence=x["equivalence"], proven_gain=round(v["lower_bound"], 6),
+                gain_lower_bound=round(self.promise(v), 6),
                 confidence=1 - self.s.alpha, versions_tried=len(state["versions"]),
-                issued_day=state["issue_day"], expires_day=state["issue_day"] + shelf_life))
+                issued_day=state["issue_day"], expires_day=state["issue_day"] + days))
         return out
 
     # ---------------------------------------------------------------- running

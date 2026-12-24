@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9000/3",
+ "prompt": "The top 5 claims go to the Judge.\nclaim 0: estimated gain -0.2 points, uncertainty 0.9\nclaim 1: estimated gain -0.1 points, uncertainty 0.9\nclaim 2: estimated gain -0.2 points, uncertainty 0.9\nclaim 3: estimated gain -0.5 points, uncertainty 0.9\nclaim 4: estimated gain -0.3 points, uncertainty 0.9\nclaim 5: estimated gain +0.3 points, uncertainty 0.9\nclaim 6: estimated gain +1.0 points, uncertainty 0.9\nclaim 7: estimated gain +0.5 points, uncertainty 0.9\nclaim 8: estimated gain +0.6 points, uncertainty 0.9\nclaim 9: estimated gain -0.6 points, uncertainty 0.9\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:17-27: affects claims 5(0.3)\nedge:25-26: affects claims 5(0.4)\nedge:25-37: affects claims 5(0.5)\nedge:26-27: affects claims 5(0.3)\nedge:37-45: affects claims 0(0.5), 2(0.5), 3(0.5), 4(0.5), 5(0.5), 6(0.5), 7(0.5), 8(0.5), 9(0.5)\nedge:45-46: affects claims 0(0.3), 2(0.3), 3(0.3), 4(0.3), 5(0.3), 6(0.3), 7(0.3), 8(0.3), 9(0.3)\nedge:46-47: affects claims 0(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:47-57: affects claims 0(0.3), 2(0.3), 3(0.3), 4(0.3), 5(0.3), 6(0.3), 7(0.3), 8(0.3), 9(0.3)\nedge:87-97: affects claims 3(0.5)\nedge:88-89: affects claims 7(0.4)\nedge:89-90: affects claims 7(0.3)\nedge:90-91: affects claims 7(0.4)\nedge:91-98: affects claims 7(0.5)\nedge:97-107: affects claims 0(0.4), 2(0.4), 3(0.4)\nedge:104-105: affects claims 2(0.4), 9(0.4)\nedge:105-106: affects claims 0(0.4), 2(0.4), 3(0.4), 4(0.4), 6(0.4), 9(0.4)\nedge:105-117: affects claims 0(0.3), 4(0.3)\nedge:106-107: affects claims 0(0.7), 2(0.7), 3(0.6), 4(0.6), 6(0.6), 8(0.6), 9(0.6)\nedge:107-108: affects claims 4(0.5), 6(0.5), 8(0.5), 9(0.5)\nedge:108-109: affects claims 6(0.4), 8(0.4)\nedge:109-110: affects claims 8(0.4)\n\nAlready done: ab:0; edge:106-107; edge:37-45; ab:1; edge:46-47; ab:2; ab:3; ab:4; edge:105-106; edge:97-107; ab:6; ab:8; ab:9; ab:5; ab:7\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "edge:107-108",
+    "why": "Largest remaining hidden error (0.5) on the highest-gain promoted claim, claim 6 (+1.0), and also on claim 8 (+0.6) and claim 4. It is the coupling most likely to erase a promoted gain."
+   },
+   {
+    "id": "edge:108-109",
+    "why": "Adds 0.4 hidden error to claims 6 and 8, the two strongest positive-gain claims, and sits directly downstream of edge 107-108, so it tests whether the gain survives the next coupling."
+   },
+   {
+    "id": "edge:91-98",
+    "why": "Largest remaining error (0.5) on claim 7 (+0.5), a promoted positive-gain claim that has no edge measurements yet."
+   },
+   {
+    "id": "edge:109-110",
+    "why": "Unmeasured 0.4 error on claim 8 (+0.6), the second-strongest promoted claim, and the only remaining coupling that affects it alone."
+   },
+   {
+    "id": "edge:90-91",
+    "why": "Unmeasured 0.4 error on claim 7 (+0.5), covering a different segment of its chain than edge 91-98 so the claim is not judged on one coupling alone."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.00153889
+}

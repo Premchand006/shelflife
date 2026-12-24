@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9000/0",
+ "prompt": "The top 5 claims go to the Judge.\nclaim 0: estimated gain +0.1 points, uncertainty 2.1\nclaim 1: estimated gain +0.0 points, uncertainty 2.0\nclaim 2: estimated gain -0.0 points, uncertainty 2.1\nclaim 3: estimated gain -0.1 points, uncertainty 2.1\nclaim 4: estimated gain -0.2 points, uncertainty 2.1\nclaim 5: estimated gain -0.3 points, uncertainty 2.1\nclaim 6: estimated gain -0.3 points, uncertainty 2.1\nclaim 7: estimated gain -0.3 points, uncertainty 2.1\nclaim 8: estimated gain -0.3 points, uncertainty 2.1\nclaim 9: estimated gain -0.4 points, uncertainty 2.1\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:17-27: affects claims 5(0.3)\nedge:25-26: affects claims 5(0.4)\nedge:25-37: affects claims 5(0.5)\nedge:26-27: affects claims 5(0.3)\nedge:37-45: affects claims 0(0.5), 2(0.5), 3(0.5), 4(0.5), 5(0.5), 6(0.5), 7(0.5), 8(0.5), 9(0.5)\nedge:45-46: affects claims 0(0.3), 2(0.3), 3(0.3), 4(0.3), 5(0.3), 6(0.3), 7(0.3), 8(0.3), 9(0.3)\nedge:46-47: affects claims 0(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:47-57: affects claims 0(0.3), 2(0.3), 3(0.3), 4(0.3), 5(0.3), 6(0.3), 7(0.3), 8(0.3), 9(0.3)\nedge:87-97: affects claims 3(0.5)\nedge:88-89: affects claims 7(0.4)\nedge:89-90: affects claims 7(0.3)\nedge:90-91: affects claims 7(0.4)\nedge:91-98: affects claims 7(0.5)\nedge:97-107: affects claims 0(0.4), 2(0.4), 3(0.4)\nedge:104-105: affects claims 2(0.4), 9(0.4)\nedge:105-106: affects claims 0(0.4), 2(0.4), 3(0.4), 4(0.4), 6(0.4), 9(0.4)\nedge:105-117: affects claims 0(0.3), 4(0.3)\nedge:106-107: affects claims 0(0.7), 2(0.7), 3(0.6), 4(0.6), 6(0.6), 8(0.6), 9(0.6)\nedge:107-108: affects claims 4(0.5), 6(0.5), 8(0.5), 9(0.5)\nedge:108-109: affects claims 6(0.4), 8(0.4)\nedge:109-110: affects claims 8(0.4)\n\nAlready done: nothing\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:0",
+    "why": "Claim 0 has the highest estimated gain (+0.1) and is the most likely to be promoted, so a direct test against the baseline is the most direct way to disprove it."
+   },
+   {
+    "id": "edge:106-107",
+    "why": "This coupling carries the largest hidden error (0.7 points) and touches claim 0 along with claims 2, 3, 4, 6, 8 and 9, so it can most easily flip claim 0's apparent gain."
+   },
+   {
+    "id": "edge:37-45",
+    "why": "Its 0.5-point hidden error reaches claims 0, 2, 3 and 4, all in the top 5, so it can overturn several of the promoted claims at once."
+   },
+   {
+    "id": "ab:1",
+    "why": "Claim 1 has no coupling edges, so only a direct baseline comparison can test it; its estimated gain is near zero, so it is a plausible candidate to be a false positive."
+   },
+   {
+    "id": "edge:46-47",
+    "why": "Its 0.4-point hidden error affects claims 0, 2, 3 and 4, so it is a strong check on whether the apparent gains in the top claims survive the coupling uncertainty."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.0011911900000000002
+}

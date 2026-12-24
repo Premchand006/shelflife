@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9000/0",
+ "prompt": "The top 5 claims go to the Judge.\nclaim 0: estimated gain +0.0 points, uncertainty 2.0\nclaim 1: estimated gain -0.7 points, uncertainty 2.0\nclaim 2: estimated gain -1.1 points, uncertainty 2.1\nclaim 3: estimated gain -1.4 points, uncertainty 2.1\nclaim 4: estimated gain -1.2 points, uncertainty 2.1\nclaim 5: estimated gain -1.4 points, uncertainty 2.1\nclaim 6: estimated gain -1.6 points, uncertainty 2.1\nclaim 7: estimated gain -2.0 points, uncertainty 2.1\nclaim 8: estimated gain -1.9 points, uncertainty 2.1\nclaim 9: estimated gain -1.8 points, uncertainty 2.1\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:0-1: affects claims 9(0.5)\nedge:1-2: affects claims 3(0.3), 9(0.3)\nedge:2-3: affects claims 3(0.3), 8(0.3), 9(0.3)\nedge:3-4: affects claims 3(0.5), 8(0.5)\nedge:3-16: affects claims 9(0.5)\nedge:4-5: affects claims 1(0.5), 3(0.5), 5(0.5), 8(0.5)\nedge:5-6: affects claims 2(0.4), 3(0.4), 4(0.4), 6(0.4), 7(0.4), 8(0.0), 9(0.4)\nedge:6-7: affects claims 2(0.4), 3(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:7-8: affects claims 4(1.0), 5(0.5)\nedge:7-17: affects claims 2(0.4), 3(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:12-13: affects claims 7(0.4)\nedge:13-14: affects claims 7(0.3)\nedge:14-15: affects claims 2(0.3), 7(0.3)\nedge:15-19: affects claims 2(0.3), 6(0.3), 7(0.3)\nedge:17-27: affects claims 1(0.5), 2(0.5), 3(0.5), 5(0.5), 6(0.5), 7(0.5), 8(0.5), 9(0.5)\nedge:19-35: affects claims 2(0.4), 6(0.4)\nedge:33-34: affects claims 6(0.4)\nedge:34-35: affects claims 2(0.5), 6(0.5)\n\nAlready done: nothing\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:0",
+    "why": "Claim 0 has the highest estimated gain (0.0) and is the only claim not clearly negative, so it is the most likely to be promoted. Testing it directly against the baseline is the most direct check."
+   },
+   {
+    "id": "ab:1",
+    "why": "Claim 1 is the next closest to break-even (-0.7) and its uncertainty (2.0) is large relative to that gap, so it could plausibly be promoted. A direct baseline comparison tests it."
+   },
+   {
+    "id": "edge:4-5",
+    "why": "This coupling carries 0.5 points of hidden error on claim 1 and also touches claims 3, 5 and 8. If the hidden error is large, claim 1's estimate is unreliable."
+   },
+   {
+    "id": "edge:17-27",
+    "why": "This is the widest coupling, moving claims 1, 2, 3, 5, 6, 7, 8 and 9 by 0.5 each. Checking it addresses hidden error across most of the candidate set, including claim 1."
+   },
+   {
+    "id": "ab:2",
+    "why": "Claim 2 has the next-smallest negative gain (-1.1) with uncertainty 2.1, so its true standing against the baseline is still uncertain enough that it could be promoted."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.00125399
+}

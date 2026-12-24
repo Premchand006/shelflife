@@ -1,0 +1,200 @@
+{
+ "compare": {
+  "greedy": {
+   "claims": 1959,
+   "real": 168,
+   "shelflife": {
+    "approved": 79,
+    "false_rate": 0.0,
+    "real_kept": 0.47
+   },
+   "recheck": {
+    "approved": 33,
+    "false_rate": 0.818,
+    "real_kept": 0.036
+   },
+   "no_check": {
+    "approved": 86,
+    "false_rate": 0.802
+   },
+   "overstated": 0.0
+  },
+  "random": {
+   "claims": 1959,
+   "real": 185,
+   "shelflife": {
+    "approved": 65,
+    "false_rate": 0.0,
+    "real_kept": 0.351
+   },
+   "recheck": {
+    "approved": 33,
+    "false_rate": 0.727,
+    "real_kept": 0.049
+   },
+   "no_check": {
+    "approved": 86,
+    "false_rate": 0.767
+   },
+   "overstated": 0.0
+  },
+  "none": {
+   "claims": 1959,
+   "real": 190,
+   "shelflife": {
+    "approved": 79,
+    "false_rate": 0.0,
+    "real_kept": 0.416
+   },
+   "recheck": {
+    "approved": 33,
+    "false_rate": 0.818,
+    "real_kept": 0.032
+   },
+   "no_check": {
+    "approved": 86,
+    "false_rate": 0.802
+   },
+   "overstated": 0.0
+  },
+  "judged_only": {
+   "claims": 1959,
+   "real": 167,
+   "shelflife": {
+    "approved": 99,
+    "false_rate": 0.0,
+    "real_kept": 0.593
+   },
+   "recheck": {
+    "approved": 33,
+    "false_rate": 0.818,
+    "real_kept": 0.036
+   },
+   "no_check": {
+    "approved": 86,
+    "false_rate": 0.802
+   },
+   "overstated": 0.0
+  },
+  "greedy_100k": {
+   "claims": 1959,
+   "real": 167,
+   "shelflife": {
+    "approved": 44,
+    "false_rate": 0.0,
+    "real_kept": 0.263
+   },
+   "recheck": {
+    "approved": 33,
+    "false_rate": 0.818,
+    "real_kept": 0.036
+   },
+   "no_check": {
+    "approved": 86,
+    "false_rate": 0.802
+   },
+   "overstated": 0.0
+  },
+  "greedy_60k": {
+   "claims": 1959,
+   "real": 171,
+   "shelflife": {
+    "approved": 32,
+    "false_rate": 0.0,
+    "real_kept": 0.187
+   },
+   "recheck": {
+    "approved": 33,
+    "false_rate": 0.818,
+    "real_kept": 0.035
+   },
+   "no_check": {
+    "approved": 86,
+    "false_rate": 0.814
+   },
+   "overstated": 0.0
+  },
+  "judged_60k": {
+   "claims": 1959,
+   "real": 174,
+   "shelflife": {
+    "approved": 48,
+    "false_rate": 0.0,
+    "real_kept": 0.276
+   },
+   "recheck": {
+    "approved": 33,
+    "false_rate": 0.788,
+    "real_kept": 0.04
+   },
+   "no_check": {
+    "approved": 86,
+    "false_rate": 0.802
+   },
+   "overstated": 0.0
+  }
+ },
+ "null": {
+  "greedy": {
+   "runs": 200,
+   "issued": 0,
+   "rival_issued": 3
+  },
+  "forced": {
+   "runs": 200,
+   "issued": 0,
+   "rival_issued": 3
+  },
+  "forced_judged_only": {
+   "runs": 200,
+   "issued": 0,
+   "rival_issued": 3
+  }
+ },
+ "known": {
+  "greedy": {
+   "claims": 259,
+   "real": 132,
+   "shelflife": {
+    "approved": 115,
+    "false_rate": 0.0,
+    "real_kept": 0.871
+   },
+   "overstated": 0.0
+  },
+  "forced": {
+   "claims": 259,
+   "real": 132,
+   "shelflife": {
+    "approved": 127,
+    "false_rate": 0.0,
+    "real_kept": 0.962
+   },
+   "overstated": 0.0
+  },
+  "forced_judged_only": {
+   "claims": 259,
+   "real": 132,
+   "shelflife": {
+    "approved": 131,
+    "false_rate": 0.0,
+    "real_kept": 0.992
+   },
+   "overstated": 0.0
+  }
+ },
+ "skeptic_vs_random": {
+  "extra_proven_real_wins": 14,
+  "ci95": [
+   4.0,
+   25.0
+  ]
+ },
+ "skeptic_vs_none": {
+  "extra_proven_real_wins": 0,
+  "ci95": [
+   -22.0,
+   19.0
+  ]
+ }
+}

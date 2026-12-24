@@ -8,7 +8,7 @@ def make_cert(**kw):
     base = dict(
         chip="test", calibration_date="2026-01-01", baseline_qasm="a", candidate_qasm="b",
         baseline_layout=(0, 1), candidate_layout=(2, 3), equivalence="equivalent",
-        gain_lower_bound=0.015, confidence=0.9, versions_tried=200, issued_day=10, expires_day=16,
+        proven_gain=0.03, gain_lower_bound=0.015, confidence=0.9, versions_tried=200, issued_day=10, expires_day=16,
     )
     return Certificate(**{**base, **kw})
 
@@ -57,3 +57,5 @@ def test_cannot_expire_early_or_renew_late():
 def test_cannot_promise_nothing():
     with pytest.raises(ValueError):
         make_cert(gain_lower_bound=0.0)
+    with pytest.raises(ValueError):
+        make_cert(gain_lower_bound=0.031)

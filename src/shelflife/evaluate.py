@@ -51,7 +51,9 @@ def evaluate(agent: Agent, state: State) -> list[dict]:
     for i, item in enumerate(state["shortlist"]):
         g = true_gains(agent, item, range(start, issue + 1))
         # batches move linearly between days, so the window average is the trapezoid mean
-        window = float(np.mean((g[1:] + g[:-1]) / 2)) if len(g) > 1 else float(g[0])
+        average = lambda g: float(np.mean((g[1:] + g[:-1]) / 2)) if len(g) > 1 else float(g[0])
+        window = average(g)
+        rival = average(true_gains(agent, item, range(start, start + 4)))  # its own 3 test days
         v = verdict.get(i)
         approved = bool(v and v["approved"])
         row = dict(chip=s.chip, task=s.task, day=s.day, seed=s.seed, source=s.source,
@@ -59,6 +61,7 @@ def evaluate(agent: Agent, state: State) -> list[dict]:
                    twin_gain=item["gain"], published_gain=item["scores"]["published"]
                    - item["baseline_scores"]["published"],
                    true_window_gain=window, true_issue_gain=float(g[-1]),
+                   rival_window_gain=rival, rival_real=rival > s.min_gain,
                    real=window > s.min_gain, finalist=v is not None, approved=approved,
                    lower_bound=v["lower_bound"] if v else None,
                    measured=v["mean_gain"] if v else None, issue_day=issue,

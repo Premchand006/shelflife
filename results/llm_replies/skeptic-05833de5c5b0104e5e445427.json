@@ -1,0 +1,36 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9001/3",
+ "prompt": "The top 4 claims go to the Judge.\nclaim 0: estimated gain +0.0 points, uncertainty 0.6\nclaim 1: estimated gain -0.1 points, uncertainty 1.0\nclaim 2: estimated gain +2.3 points, uncertainty 0.8\nclaim 3: estimated gain +1.4 points, uncertainty 0.8\nclaim 4: estimated gain -0.3 points, uncertainty 2.0\nclaim 5: estimated gain -1.1 points, uncertainty 2.0\nclaim 6: estimated gain -3.1 points, uncertainty 2.0\nclaim 7: estimated gain -2.6 points, uncertainty 2.3\nclaim 8: estimated gain -4.9 points, uncertainty 2.1\nclaim 9: estimated gain -4.8 points, uncertainty 2.1\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:10-11: affects claims 2(0.4), 6(1.5)\nedge:11-12: affects claims 1(0.4), 3(0.4), 5(0.4), 6(0.0), 7(0.4), 8(0.4), 9(0.4)\nedge:11-18: affects claims 4(0.5), 6(0.5)\nedge:12-13: affects claims 3(0.7), 5(0.7), 6(0.0), 7(0.7), 8(0.7), 9(0.7)\nedge:13-14: affects claims 6(0.0), 7(0.4), 8(0.4), 9(0.4)\nedge:14-15: affects claims 7(0.0), 8(0.3), 9(0.3)\nedge:15-19: affects claims 8(0.3), 9(0.3)\nedge:19-35: affects claims 6(0.4), 7(0.0), 8(0.4), 9(0.4)\nedge:32-33: affects claims 3(0.5), 7(0.5), 9(0.5)\nedge:33-34: affects claims 1(0.4), 3(0.4), 5(0.4), 7(0.4), 8(0.4)\nedge:33-39: affects claims 5(0.6), 7(2.3), 8(0.6), 9(0.6)\nedge:34-35: affects claims 2(0.5), 4(0.5), 6(0.5), 7(0.0), 8(0.5), 9(0.5)\nedge:39-53: affects claims 8(0.8), 9(0.8)\nedge:53-54: affects claims 8(0.4), 9(0.4)\nedge:54-55: affects claims 8(0.4), 9(0.4)\nedge:55-59: affects claims 8(0.5), 9(0.5)\nedge:59-75: affects claims 8(0.3), 9(0.3)\n\nAlready done: ab:0; ab:1; ab:2; ab:3; edge:12-13; ab:0; ab:0; edge:34-35; edge:33-34; edge:11-12; edge:32-33; edge:10-11; ab:2; ab:3; edge:34-35; edge:12-13; edge:10-11; ab:0\n\nPick exactly 6 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:2",
+    "why": "Claim 2 has the largest estimated gain (+2.3) among the top 4 and is only tested once directly. Its edge tests (10-11, 34-35) are already done, so a direct head-to-head run is the strongest check that could overturn its promotion."
+   },
+   {
+    "id": "ab:3",
+    "why": "Claim 3 (+1.4) is the second likely promotion. Its coupling edges are all already measured, so a repeated direct run tests whether its gain holds up against the baseline."
+   },
+   {
+    "id": "ab:1",
+    "why": "Claim 1 has uncertainty 1.0 and only one direct run. Its gain estimate is slightly negative, so a second run may reveal a hidden positive effect that would get it wrongly promoted."
+   },
+   {
+    "id": "ab:2",
+    "why": "Repeat run on claim 2 to reduce noise in its +2.3 estimate with uncertainty 0.8. A single run is not enough to justify promotion."
+   },
+   {
+    "id": "ab:3",
+    "why": "Repeat run on claim 3 to check that its +1.4 gain is not a single-run artefact."
+   },
+   {
+    "id": "ab:0",
+    "why": "Claim 0 has zero estimated gain and no edge tests cover it, so only direct runs can resolve it. It is already tested three times, so this is a lower-priority check."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.0015097900000000002
+}

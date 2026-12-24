@@ -1,0 +1,562 @@
+{
+ "source": "approved claims from tune.py compare 105, variant greedy, tuning chips only",
+ "promise_share": 0.25,
+ "forecast_days": 2,
+ "lifetimes": [
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  6,
+  6,
+  6,
+  8,
+  8,
+  9,
+  9,
+  10,
+  10,
+  11,
+  12,
+  12,
+  12,
+  12,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14,
+  14
+ ],
+ "claims": [
+  {
+   "chip": "ibm_marrakesh",
+   "day": 45,
+   "task": "qft-4",
+   "lower_bound": 0.01372
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 45,
+   "task": "qft-4",
+   "lower_bound": 0.01729
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.12197
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.06335
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.0755
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 67,
+   "task": "qft-5",
+   "lower_bound": 0.03929
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 83,
+   "task": "qft-4",
+   "lower_bound": 0.01755
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 117,
+   "task": "bv-8",
+   "lower_bound": 0.0483
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 117,
+   "task": "bv-8",
+   "lower_bound": 0.04859
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 117,
+   "task": "bv-8",
+   "lower_bound": 0.04907
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 117,
+   "task": "bv-8",
+   "lower_bound": 0.03037
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 117,
+   "task": "bv-8",
+   "lower_bound": 0.02622
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 117,
+   "task": "bv-8",
+   "lower_bound": 0.02284
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 159,
+   "task": "qft-5",
+   "lower_bound": 0.04164
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 175,
+   "task": "qft-4",
+   "lower_bound": 0.05274
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 175,
+   "task": "qft-4",
+   "lower_bound": 0.05036
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 175,
+   "task": "qft-4",
+   "lower_bound": 0.03162
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 175,
+   "task": "qft-4",
+   "lower_bound": 0.01689
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 178,
+   "task": "qft-5",
+   "lower_bound": 0.01635
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 194,
+   "task": "qft-4",
+   "lower_bound": 0.01886
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 194,
+   "task": "qft-4",
+   "lower_bound": 0.03164
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 207,
+   "task": "bv-6",
+   "lower_bound": 0.01289
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 231,
+   "task": "qft-4",
+   "lower_bound": 0.05751
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 231,
+   "task": "qft-4",
+   "lower_bound": 0.04749
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 231,
+   "task": "qft-4",
+   "lower_bound": 0.0704
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 231,
+   "task": "qft-4",
+   "lower_bound": 0.02047
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 250,
+   "task": "qft-4",
+   "lower_bound": 0.03392
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 250,
+   "task": "qft-4",
+   "lower_bound": 0.02428
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 250,
+   "task": "qft-4",
+   "lower_bound": 0.047
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 250,
+   "task": "qft-4",
+   "lower_bound": 0.02429
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 250,
+   "task": "qft-4",
+   "lower_bound": 0.03392
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 250,
+   "task": "qft-4",
+   "lower_bound": 0.03383
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 252,
+   "task": "qft-5",
+   "lower_bound": 0.02354
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 255,
+   "task": "ghz-5",
+   "lower_bound": 0.1085
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 255,
+   "task": "ghz-5",
+   "lower_bound": 0.11774
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 255,
+   "task": "ghz-5",
+   "lower_bound": 0.11113
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 255,
+   "task": "ghz-5",
+   "lower_bound": 0.08684
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 255,
+   "task": "ghz-5",
+   "lower_bound": 0.09209
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 255,
+   "task": "ghz-5",
+   "lower_bound": 0.08867
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 258,
+   "task": "ghz-8",
+   "lower_bound": 0.02175
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 258,
+   "task": "ghz-8",
+   "lower_bound": 0.03664
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 276,
+   "task": "ghz-8",
+   "lower_bound": 0.03184
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 290,
+   "task": "qft-5",
+   "lower_bound": 0.04739
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 290,
+   "task": "qft-5",
+   "lower_bound": 0.02095
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 290,
+   "task": "qft-5",
+   "lower_bound": 0.03722
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 290,
+   "task": "qft-5",
+   "lower_bound": 0.03438
+  },
+  {
+   "chip": "ibm_marrakesh",
+   "day": 290,
+   "task": "qft-5",
+   "lower_bound": 0.0502
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 14,
+   "task": "ghz-5",
+   "lower_bound": 0.01562
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 14,
+   "task": "ghz-5",
+   "lower_bound": 0.01031
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 19,
+   "task": "bv-4",
+   "lower_bound": 0.05967
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 19,
+   "task": "bv-4",
+   "lower_bound": 0.04128
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 19,
+   "task": "bv-4",
+   "lower_bound": 0.03563
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 19,
+   "task": "bv-4",
+   "lower_bound": 0.03831
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 27,
+   "task": "qft-4",
+   "lower_bound": 0.03354
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.07495
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.10107
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.09024
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.07989
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.0603
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 48,
+   "task": "qft-5",
+   "lower_bound": 0.08732
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 69,
+   "task": "ghz-5",
+   "lower_bound": 0.02115
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 69,
+   "task": "ghz-5",
+   "lower_bound": 0.01217
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 85,
+   "task": "qft-5",
+   "lower_bound": 0.01379
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 104,
+   "task": "qft-5",
+   "lower_bound": 0.01875
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 152,
+   "task": "bv-6",
+   "lower_bound": 0.0153
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 152,
+   "task": "bv-6",
+   "lower_bound": 0.0121
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 159,
+   "task": "qft-5",
+   "lower_bound": 0.01893
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 159,
+   "task": "qft-5",
+   "lower_bound": 0.03982
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 159,
+   "task": "qft-5",
+   "lower_bound": 0.09298
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 159,
+   "task": "qft-5",
+   "lower_bound": 0.11847
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 191,
+   "task": "bv-8",
+   "lower_bound": 0.01451
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 231,
+   "task": "qft-4",
+   "lower_bound": 0.01294
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 231,
+   "task": "qft-4",
+   "lower_bound": 0.02303
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 231,
+   "task": "qft-4",
+   "lower_bound": 0.01002
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 252,
+   "task": "qft-5",
+   "lower_bound": 0.04707
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 252,
+   "task": "qft-5",
+   "lower_bound": 0.01936
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 268,
+   "task": "qft-4",
+   "lower_bound": 0.01566
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 268,
+   "task": "qft-4",
+   "lower_bound": 0.02824
+  },
+  {
+   "chip": "ibm_kingston",
+   "day": 287,
+   "task": "qft-4",
+   "lower_bound": 0.02006
+  }
+ ]
+}

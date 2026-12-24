@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9002/3",
+ "prompt": "The top 4 claims go to the Judge.\nclaim 0: estimated gain -1.2 points, uncertainty 0.8\nclaim 1: estimated gain -1.7 points, uncertainty 0.9\nclaim 2: estimated gain -1.2 points, uncertainty 0.8\nclaim 3: estimated gain -3.6 points, uncertainty 0.8\nclaim 4: estimated gain -2.4 points, uncertainty 2.0\nclaim 5: estimated gain -2.6 points, uncertainty 2.0\nclaim 6: estimated gain -0.6 points, uncertainty 0.9\nclaim 7: estimated gain -1.0 points, uncertainty 0.8\nclaim 8: estimated gain -2.8 points, uncertainty 2.0\nclaim 9: estimated gain -4.0 points, uncertainty 0.9\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:4-5: affects claims 3(0.5)\nedge:5-6: affects claims 3(0.5), 5(0.4)\nedge:6-7: affects claims 5(0.4)\nedge:33-39: affects claims 8(0.5)\nedge:39-53: affects claims 8(0.4)\nedge:52-53: affects claims 4(0.5)\nedge:53-54: affects claims 2(0.3), 3(0.3), 5(0.3), 6(0.3), 7(0.3), 8(0.3), 9(0.3)\nedge:54-55: affects claims 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:87-97: affects claims 7(0.4)\nedge:97-107: affects claims 7(0.5)\nedge:146-147: affects claims 2(0.4)\nedge:147-148: affects claims 2(0.4)\nedge:152-153: affects claims 9(0.7)\nedge:153-154: affects claims 6(0.7), 9(0.7)\nedge:154-155: affects claims 6(0.3)\n\nAlready done: ab:0; ab:2; ab:3; ab:7; edge:54-55; ab:9; ab:1; edge:152-153; edge:153-154; edge:97-107; ab:6; edge:53-54; edge:146-147; edge:147-148; edge:87-97\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:5",
+    "why": "Claim 5 has the largest uncertainty (2.0) among unrun claims and no direct baseline test yet. A direct comparison is the most likely to expose a promotion that its estimate hides."
+   },
+   {
+    "id": "ab:8",
+    "why": "Claim 8 also has uncertainty 2.0 and no direct baseline test. Its only tested couplings are partial, so a direct run can catch errors the edge estimates miss."
+   },
+   {
+    "id": "ab:4",
+    "why": "Claim 4 has uncertainty 2.0 and no direct baseline run. Its known coupling (edge:52-53) covers only part of its variance, so the direct test is needed."
+   },
+   {
+    "id": "edge:154-155",
+    "why": "Claim 6 is in the top four and is affected by this untested coupling (0.3). Its ab:6 result is done, but this edge could still shift the claim's error and should be checked before promotion."
+   },
+   {
+    "id": "edge:6-7",
+    "why": "This coupling moves claim 5 by 0.4 and is untested. It is the remaining hidden-error term for the high-uncertainty claim 5, so measuring it checks whether that claim's estimate holds."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.0014596900000000002
+}

@@ -1,0 +1,13 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "planner",
+ "tag": "9001",
+ "prompt": "Circuit: ghz-8, 8 qubits. Budget: 300000 shots. The search tries 200 versions. A shortlist of 10 goes to a sceptic, whose tests cost 2048 shots each. Survivors go to a Judge, who needs roughly 8,000 to 30,000 shots per claim to confirm a gain of 5 to 3 points. Choose how many finalists (3 to 8) and how many sceptic tests (8 to 40).",
+ "reply": {
+  "finalists": 4,
+  "skeptic_tests": 24,
+  "goal": "Pick 4 finalists and 24 sceptic tests for ghz-8 (300k shots, 200 versions). Sceptic cost is 24 x 2048 = 49,152 shots. Judge worst case is 4 x 30,000 = 120,000 shots. That leaves about 130,000 shots for the search, roughly 650 per version. The mix keeps the judge affordable at the top of its range while still testing the 10-candidate shortlist with about 2.4 tests each."
+ },
+ "paid": false,
+ "est_cost_usd": 0.0008915100000000001
+}

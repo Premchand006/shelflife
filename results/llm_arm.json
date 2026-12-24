@@ -1,0 +1,225 @@
+{
+ "searches": 6,
+ "failed": [],
+ "idea_validity": 0.988,
+ "ideas_offered": 662,
+ "mean_best_true_gain": {
+  "llm": 0.0077,
+  "evolution": 0.0055,
+  "random": -0.0094
+ },
+ "approved": {
+  "llm": 0,
+  "evolution": 2,
+  "random": 0
+ },
+ "rows": [
+  {
+   "task": "ghz-5",
+   "chip": "ibm_marrakesh",
+   "day": 14,
+   "seed": 9000,
+   "llm": {
+    "best_true": 0.002245486341839964,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {
+     "offered": 120,
+     "valid": 120
+    },
+    "refused": []
+   },
+   "evolution": {
+    "best_true": 0.0017526617307228598,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   },
+   "random": {
+    "best_true": 0.0004934175012896169,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   }
+  },
+  {
+   "task": "ghz-8",
+   "chip": "ibm_marrakesh",
+   "day": 152,
+   "seed": 9001,
+   "llm": {
+    "best_true": 0.0031573788252072243,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {
+     "offered": 81,
+     "valid": 81
+    },
+    "refused": []
+   },
+   "evolution": {
+    "best_true": 0.0,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   },
+   "random": {
+    "best_true": 0.0010660336730992093,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   }
+  },
+  {
+   "task": "bv-4",
+   "chip": "ibm_marrakesh",
+   "day": 290,
+   "seed": 9002,
+   "llm": {
+    "best_true": 9.075028731764245e-05,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {
+     "offered": 120,
+     "valid": 120
+    },
+    "refused": []
+   },
+   "evolution": {
+    "best_true": -0.00034527206518675246,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   },
+   "random": {
+    "best_true": -0.02031632259148508,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   }
+  },
+  {
+   "task": "ghz-5",
+   "chip": "ibm_kingston",
+   "day": 14,
+   "seed": 9000,
+   "llm": {
+    "best_true": 0.020839260078825972,
+    "real": 7,
+    "approved": 0,
+    "false": 0,
+    "ideas": {
+     "offered": 122,
+     "valid": 122
+    },
+    "refused": []
+   },
+   "evolution": {
+    "best_true": 0.023946593381114673,
+    "real": 4,
+    "approved": 2,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   },
+   "random": {
+    "best_true": 0.006045738131761347,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   }
+  },
+  {
+   "task": "ghz-8",
+   "chip": "ibm_kingston",
+   "day": 152,
+   "seed": 9001,
+   "llm": {
+    "best_true": 0.01816461679758563,
+    "real": 2,
+    "approved": 0,
+    "false": 0,
+    "ideas": {
+     "offered": 99,
+     "valid": 91
+    },
+    "refused": [
+     "the qubits are not connected",
+     "the qubits are not connected",
+     "the qubits are not connected",
+     "the qubits are not connected",
+     "the qubits are not connected",
+     "the qubits are not connected",
+     "the qubits are not connected",
+     "the qubits are not connected"
+    ]
+   },
+   "evolution": {
+    "best_true": 0.017493249586626902,
+    "real": 1,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   },
+   "random": {
+    "best_true": -0.03781637231042401,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   }
+  },
+  {
+   "task": "bv-4",
+   "chip": "ibm_kingston",
+   "day": 290,
+   "seed": 9002,
+   "llm": {
+    "best_true": 0.0017509112772940982,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {
+     "offered": 120,
+     "valid": 120
+    },
+    "refused": []
+   },
+   "evolution": {
+    "best_true": -0.010051007232437348,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   },
+   "random": {
+    "best_true": -0.00575143122802102,
+    "real": 0,
+    "approved": 0,
+    "false": 0,
+    "ideas": {},
+    "refused": []
+   }
+  }
+ ]
+}

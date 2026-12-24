@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9002/3",
+ "prompt": "The top 4 claims go to the Judge.\nclaim 0: estimated gain +0.1 points, uncertainty 0.7\nclaim 1: estimated gain +0.3 points, uncertainty 0.7\nclaim 2: estimated gain +0.1 points, uncertainty 0.7\nclaim 3: estimated gain -0.9 points, uncertainty 2.0\nclaim 4: estimated gain -0.8 points, uncertainty 2.0\nclaim 5: estimated gain -0.6 points, uncertainty 2.0\nclaim 6: estimated gain -1.1 points, uncertainty 2.0\nclaim 7: estimated gain -1.8 points, uncertainty 2.0\nclaim 8: estimated gain -1.3 points, uncertainty 2.0\nclaim 9: estimated gain -0.7 points, uncertainty 0.7\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:36-41: affects claims 8(0.4)\nedge:38-49: affects claims 0(0.3)\nedge:41-42: affects claims 8(0.4)\nedge:48-49: affects claims 0(0.4), 1(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4)\nedge:49-50: affects claims 1(0.4), 2(0.4), 3(0.4), 4(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4)\nedge:55-59: affects claims 2(0.2)\nedge:59-75: affects claims 2(0.3)\nedge:97-107: affects claims 7(0.3)\nedge:106-107: affects claims 7(0.4)\nedge:108-109: affects claims 3(0.3)\nedge:109-110: affects claims 3(0.4)\nedge:109-118: affects claims 5(0.5)\nedge:118-129: affects claims 5(0.3)\nedge:148-149: affects claims 1(0.5), 4(0.5)\nedge:149-150: affects claims 1(0.6), 4(0.6), 6(0.6)\nedge:150-151: affects claims 6(0.8)\n\nAlready done: ab:2; ab:1; edge:149-150; edge:48-49; edge:49-50; ab:9; ab:0; edge:148-149; edge:59-75; edge:38-49; edge:55-59; edge:55-59; edge:55-59; edge:55-59; edge:55-59\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:1",
+    "why": "Claim 1 has the largest estimated gain (+0.3) and is a top-4 promotion candidate. Its edge tests are all done, so a repeated direct run against the baseline is the best check that its positive gain is real and not noise."
+   },
+   {
+    "id": "edge:150-151",
+    "why": "Claim 6 has high uncertainty (2.0) and estimated gain -1.1, so it could flip positive. This untested coupling can move it by 0.8, the largest single hidden effect left, so it is the most likely to expose a claim that would otherwise be promoted."
+   },
+   {
+    "id": "ab:2",
+    "why": "Claim 2 is a top-4 promotion candidate with a small gain (+0.1) and uncertainty 0.7. A repeat of its direct baseline comparison tests whether the small positive result holds up."
+   },
+   {
+    "id": "edge:109-118",
+    "why": "Claim 5 has high uncertainty (2.0) and can move 0.5 through this untested coupling. That is enough to change the sign of its estimated gain, so it could be promoted by mistake."
+   },
+   {
+    "id": "edge:106-107",
+    "why": "Claim 7 has high uncertainty (2.0), and this untested coupling can move it by 0.4. It is the largest remaining hidden effect on claim 7, so it could reveal a hidden positive gain."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.0017601899999999998
+}

@@ -1,0 +1,13 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "planner",
+ "tag": "9000",
+ "prompt": "Circuit: ghz-5, 5 qubits. Budget: 300000 shots. The search tries 200 versions. A shortlist of 10 goes to a sceptic, whose tests cost 2048 shots each. Survivors go to a Judge, who needs roughly 8,000 to 30,000 shots per claim to confirm a gain of 5 to 3 points. Choose how many finalists (3 to 8) and how many sceptic tests (8 to 40).",
+ "reply": {
+  "finalists": 5,
+  "skeptic_tests": 20,
+  "goal": "ghz-5 search, 300000-shot budget: 5 finalists, 20 sceptic tests (40960 shots). Worst-case Judge spend 5 x 30000 = 150000, so total about 190960 shots, leaving roughly 109000 shots for the 200-version search."
+ },
+ "paid": false,
+ "est_cost_usd": 0.00084371
+}

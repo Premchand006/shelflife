@@ -1,0 +1,32 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "skeptic",
+ "tag": "9000/2",
+ "prompt": "The top 5 claims go to the Judge.\nclaim 0: estimated gain +1.1 points, uncertainty 0.9\nclaim 1: estimated gain -0.3 points, uncertainty 0.9\nclaim 2: estimated gain -2.1 points, uncertainty 0.9\nclaim 3: estimated gain -0.9 points, uncertainty 0.9\nclaim 4: estimated gain -1.2 points, uncertainty 0.9\nclaim 5: estimated gain -1.4 points, uncertainty 2.0\nclaim 6: estimated gain -1.9 points, uncertainty 0.9\nclaim 7: estimated gain -2.2 points, uncertainty 2.0\nclaim 8: estimated gain -1.9 points, uncertainty 2.0\nclaim 9: estimated gain -2.0 points, uncertainty 2.1\n\nAll tests cost the same. 'ab:N' runs claim N against the baseline directly. 'edge:A-B' measures one coupling's hidden error; numbers in brackets are how many points that coupling can move each claim.\nedge:0-1: affects claims 9(0.5)\nedge:1-2: affects claims 3(0.3), 9(0.3)\nedge:2-3: affects claims 3(0.3), 8(0.3), 9(0.3)\nedge:3-4: affects claims 3(0.5), 8(0.5)\nedge:3-16: affects claims 9(0.5)\nedge:4-5: affects claims 1(0.5), 3(0.5), 5(0.5), 8(0.5)\nedge:5-6: affects claims 2(0.4), 3(0.4), 4(0.4), 6(0.4), 7(0.4), 8(0.0), 9(0.4)\nedge:6-7: affects claims 2(0.4), 3(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:7-8: affects claims 4(1.0), 5(0.5)\nedge:7-17: affects claims 2(0.4), 3(0.4), 5(0.4), 6(0.4), 7(0.4), 8(0.4), 9(0.4)\nedge:12-13: affects claims 7(0.4)\nedge:13-14: affects claims 7(0.3)\nedge:14-15: affects claims 2(0.3), 7(0.3)\nedge:15-19: affects claims 2(0.3), 6(0.3), 7(0.3)\nedge:17-27: affects claims 1(0.5), 2(0.5), 3(0.5), 5(0.5), 6(0.5), 7(0.5), 8(0.5), 9(0.5)\nedge:19-35: affects claims 2(0.4), 6(0.4)\nedge:33-34: affects claims 6(0.4)\nedge:34-35: affects claims 2(0.5), 6(0.5)\n\nAlready done: ab:0; ab:1; edge:4-5; edge:17-27; ab:2; ab:4; edge:7-8; ab:3; edge:7-17; ab:6\n\nPick exactly 5 tests, best first. A test may be repeated.",
+ "reply": {
+  "tests": [
+   {
+    "id": "ab:0",
+    "why": "Claim 0 is the only top-5 claim with a positive estimated gain (+1.1) and uncertainty 0.9 is almost as large, so the promoted result could be noise. Repeating its direct baseline comparison is the most direct attempt to disprove it. No edge tests touch claim 0."
+   },
+   {
+    "id": "ab:5",
+    "why": "Claim 5 is in the top 5 with the largest uncertainty (2.0) and has no direct baseline test yet. Only partial coupling data exists for it (edge:4-5, edge:7-17, edge:17-27 done; edge:5-6 not covered by its couplings), so a direct test is needed to see whether its -1.4 estimate holds."
+   },
+   {
+    "id": "edge:5-6",
+    "why": "This coupling moves claims 3 and 4 (0.4 each) and is still unmeasured. Claim 4 has no remaining edges besides this one, so the hidden error here could flip its negative estimate."
+   },
+   {
+    "id": "edge:3-4",
+    "why": "This coupling moves claim 3 by 0.5 and claim 8 by 0.5. Claim 3 is in the top 5 with estimated gain -0.9, and this is one of its largest unmeasured hidden errors."
+   },
+   {
+    "id": "edge:6-7",
+    "why": "This coupling moves claim 3 by 0.4 and is unmeasured. It adds to the hidden error on claim 3, whose direct result would otherwise be trusted without checking the coupling path."
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.0015919900000000002
+}

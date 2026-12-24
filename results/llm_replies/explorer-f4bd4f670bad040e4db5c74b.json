@@ -1,0 +1,312 @@
+{
+ "model": "claude-haiku-5-5",
+ "role": "explorer",
+ "tag": "9001/1",
+ "prompt": "Circuit ghz-8, 8 qubits:\nOPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[8];\nh q[0];\ncx q[0],q[1];\ncx q[1],q[2];\ncx q[2],q[3];\ncx q[3],q[4];\ncx q[4],q[5];\ncx q[5],q[6];\ncx q[6],q[7];\n\nCouplings with cz error (units of 1e-4):\n3-16:16 5-6:23 6-7:22 10-11:19 11-12:16 11-18:25 12-13:18 13-14:16 14-15:14 15-19:12 16-23:29 19-35:19 21-22:31 22-23:26 32-33:26 33-34:16 33-39:20 34-35:24 54-55:20 55-59:30 59-75:21 74-75:46 103-104:26 104-105:26 108-109:33 109-110:15 109-118:30 110-111:126 111-112:127 135-139:13 139-155:27\n\nQubits with readout error (units of 1e-3):\n3:6 5:7 6:7 7:4 10:13 11:8 12:4 13:7 14:3 15:5 16:7 18:11 19:10 21:9 22:6 23:52 32:7 33:12 34:9 35:5 39:14 54:2 55:50 59:14 74:19 75:10 103:21 104:3 105:31 108:19 109:6 110:12 111:16 112:7 118:16 135:24 139:11 155:6\n\nBest so far (estimated success):\n[11, 12, 13, 14, 15, 19, 35, 34] level 3 none -> 0.9154\n[11, 12, 13, 14, 15, 19, 35, 34] level 1 none -> 0.9154\n[11, 12, 13, 14, 15, 19, 35, 34] level 3 prune -> 0.9154\n[11, 12, 13, 14, 15, 19, 35, 34] level 3 inverse -> 0.9154\n[33, 34, 35, 19, 15, 14, 13, 12] level 3 none -> 0.9137\n\nGive exactly 20 different ideas. Each layout needs exactly 8 qubits. Prefer placing logical qubits that interact on coupled physical qubits, with low error. Try several regions of the chip. Keep each 'why' under 8 words.",
+ "reply": {
+  "ideas": [
+   {
+    "layout": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     19,
+     35
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Extends best chain with low-error 10-11 link"
+   },
+   {
+    "layout": [
+     35,
+     19,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Reversed best chain, same couplings"
+   },
+   {
+    "layout": [
+     18,
+     11,
+     12,
+     13,
+     14,
+     15,
+     19,
+     35
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Uses 18 end; couplings along spine"
+   },
+   {
+    "layout": [
+     35,
+     19,
+     15,
+     14,
+     13,
+     12,
+     11,
+     18
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Reversed variant ending at qubit 18"
+   },
+   {
+    "layout": [
+     34,
+     35,
+     19,
+     15,
+     14,
+     13,
+     12,
+     11
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Shifts chain start to 34"
+   },
+   {
+    "layout": [
+     12,
+     13,
+     14,
+     15,
+     19,
+     35,
+     34,
+     33
+    ],
+    "level": 3,
+    "rewrite": "none",
+    "why": "Central spine segment, low error links"
+   },
+   {
+    "layout": [
+     13,
+     14,
+     15,
+     19,
+     35,
+     34,
+     33,
+     32
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Spine ends at 32 via 33"
+   },
+   {
+    "layout": [
+     32,
+     33,
+     34,
+     35,
+     19,
+     15,
+     14,
+     13
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Reversed spine ending segment"
+   },
+   {
+    "layout": [
+     13,
+     14,
+     15,
+     19,
+     35,
+     34,
+     33,
+     39
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Spine ending at 39 branch"
+   },
+   {
+    "layout": [
+     39,
+     33,
+     34,
+     35,
+     19,
+     15,
+     14,
+     13
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Reversed 39-branch chain"
+   },
+   {
+    "layout": [
+     14,
+     15,
+     19,
+     35,
+     34,
+     33,
+     39,
+     32
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Near-path; one non-adjacent step"
+   },
+   {
+    "layout": [
+     10,
+     11,
+     18,
+     12,
+     13,
+     14,
+     15,
+     19
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Branch at 11 with 18 leaf"
+   },
+   {
+    "layout": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     19,
+     35,
+     18
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Spine plus 18 leaf, one bad step"
+   },
+   {
+    "layout": [
+     34,
+     33,
+     35,
+     19,
+     15,
+     14,
+     13,
+     12
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Compact cluster around 33-35"
+   },
+   {
+    "layout": [
+     33,
+     32,
+     34,
+     35,
+     19,
+     15,
+     14,
+     13
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Star at 33 feeding spine"
+   },
+   {
+    "layout": [
+     39,
+     33,
+     32,
+     34,
+     35,
+     19,
+     15,
+     14
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Star-shaped set around qubit 33"
+   },
+   {
+    "layout": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     19,
+     18
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Spine with 10 and 18 both leaves"
+   },
+   {
+    "layout": [
+     18,
+     11,
+     10,
+     12,
+     13,
+     14,
+     15,
+     19
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Alternate branch ordering at 11"
+   },
+   {
+    "layout": [
+     10,
+     11,
+     12,
+     18,
+     13,
+     14,
+     15,
+     19
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Places 18 beside 12 in order"
+   },
+   {
+    "layout": [
+     19,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     18
+    ],
+    "level": 1,
+    "rewrite": "none",
+    "why": "Reversed spine with 18 tail"
+   }
+  ]
+ },
+ "paid": false,
+ "est_cost_usd": 0.00357928
+}

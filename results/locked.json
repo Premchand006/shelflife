@@ -1,0 +1,28 @@
+{
+ "chip": "ibm_fez",
+ "searches": 150,
+ "seed0": 20000,
+ "variants": {
+  "main": {},
+  "judged_only": {
+   "count_tries": "judged"
+  },
+  "small_budget": {
+   "budget": 60000,
+   "skeptic_tests": 12
+  }
+ },
+ "primary_variant": "main",
+ "definitions": {
+  "false_claim": "average true gain over the claim's own test window is at most 0.01",
+  "real_win": "average true gain over that window is above 0.01, among all shortlisted claims",
+  "true_at_expiry": "true gain stays at or above the promise on every day up to the expiry date",
+  "rival": "same shot budget spread over 3 daily retests of every shortlisted claim; approve if each day's measured gain is above 0.01, judged on its own 3-day window",
+  "intervals": "bootstrap over 14-day blocks of start dates"
+ },
+ "targets": {
+  "false_claims_at_most": 0.1,
+  "real_wins_kept_at_least": 0.4,
+  "true_at_expiry_at_least": 0.9
+ }
+}

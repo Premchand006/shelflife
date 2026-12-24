@@ -21,6 +21,7 @@ from .chip import ROOT
 MODEL = "claude-haiku-5-5"
 REPLIES = ROOT / "results" / "llm_replies"
 API_CAP_USD = 5.0
+CALL_TIMEOUT = 150
 
 
 class UsageLimit(RuntimeError):
@@ -112,10 +113,13 @@ class Claude:
                 raise UsageLimit(f"the ${API_CAP_USD:.0f} API cap has been reached")
             cmd += ["--max-budget-usd", f"{min(left, 0.05):.2f}"]
         with tempfile.TemporaryDirectory() as empty:  # no project files in reach
-            try:
-                r = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
-                                   encoding="utf-8", env=env, cwd=empty, timeout=300)
-            except subprocess.TimeoutExpired:
-                raise LLMError("claude -p took longer than 300 s") from None
+            for attempt in (1, 2):  # calls take 10 to 60 s; a few hang and need a retry
+                try:
+                    r = subprocess.run(cmd, input=prompt, capture_output=True, text=True,
+                                       encoding="utf-8", env=env, cwd=empty, timeout=CALL_TIMEOUT)
+                    break
+                except subprocess.TimeoutExpired:
+                    if attempt == 2:
+                        raise LLMError(f"claude -p hung twice for {CALL_TIMEOUT} s") from None
         reply, cost = parse_result(r.stdout, r.returncode, r.stderr)
         return reply, cost, paid
