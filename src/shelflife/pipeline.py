@@ -17,7 +17,8 @@ from . import explorer, skeptic
 from .budget import Charge, ShotBudget
 from .certificate import Certificate
 from .chip import ChipHistory, Replay
-from .circuits import Version, benchmark, check_same_job, compile_version, target_for, used_qubits
+from .circuits import (CompileError, Version, benchmark, check_same_job, compile_version, target_for,
+                       used_qubits)
 from .judge import EProcess, judge
 from .llm import Claude
 from .twins import GateCounts, panel, simulate_panel
@@ -108,9 +109,17 @@ class Agent:
     def runnable(self, v: Version) -> Runnable:
         return Runnable(repr((self.s.task, self.s.day, v)), self.compiled(v), self.correct)
 
+    def _compiles(self, v: Version) -> bool:
+        try:
+            return self.compiled(v) is not None
+        except CompileError:
+            return False
+
     def _find_baseline(self) -> Version:
         """Qiskit's best: optimisation level 3 with error rates, best of four seeds."""
-        tries = [Version(None, 3, k) for k in range(4)]
+        tries = [v for v in (Version(None, 3, k) for k in range(4)) if self._compiles(v)]
+        if not tries:
+            raise CompileError("Qiskit could not compile any baseline")
         return max(tries, key=lambda v: GateCounts.of(self.compiled(v)).estimate(self.specs["published"]))
 
     def _budget(self, state: State) -> ShotBudget:
@@ -200,7 +209,10 @@ class Agent:
         out: list[Version] = []
         for target in (target_for(steady), self.target):
             for seed in range(6):
-                c = compile_version(self.s.task, Version(None, 3, seed), target)
+                try:
+                    c = compile_version(self.s.task, Version(None, 3, seed), target)
+                except CompileError:
+                    continue
                 v = Version(tuple(c.layout.initial_index_layout(filter_ancillas=True)), 3, seed)
                 if explorer.layout_problem(v.layout, self.n, self.snap) is None and \
                         v.layout not in [o.layout for o in out]:

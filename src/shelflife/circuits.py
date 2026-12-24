@@ -147,7 +147,22 @@ def layout_problem(layout, n_logical: int, snap: Snapshot) -> str | None:
     return None if seen == members else "the qubits are not connected"
 
 
+class CompileError(RuntimeError):
+    """Qiskit could not compile this version."""
+
+
 def compile_version(task: str, v: Version, target: Target) -> QuantumCircuit:
+    """Compile one version. Qiskit's Rust router can panic, and that error is not an
+    ordinary ``Exception``, so it is converted here instead of ending a whole run."""
+    try:
+        return _compile(task, v, target)
+    except BaseException as exc:
+        if type(exc).__name__ == "PanicException":
+            raise CompileError(f"Qiskit crashed: {exc}") from None
+        raise
+
+
+def _compile(task: str, v: Version, target: Target) -> QuantumCircuit:
     if v.rewrite not in REWRITES:
         raise ValueError(f"unknown rewrite {v.rewrite!r}")
     qc, _ = benchmark(task)

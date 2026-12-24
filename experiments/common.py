@@ -9,7 +9,7 @@ import numpy as np
 
 from shelflife import MAX_WORKERS
 from shelflife.chip import ChipHistory
-from shelflife.circuits import TASKS
+from shelflife.circuits import TASKS, CompileError
 from shelflife.evaluate import evaluate
 from shelflife.pipeline import Agent, Settings
 
@@ -36,7 +36,11 @@ def run_variants(job):
     from shelflife.world import FaultModel, KnownGainChip, NoGainChip
     h, out = history(s.chip, s.unseal), {}
     chip = {"null": NoGainChip, "known": KnownGainChip}[world](h, FaultModel(), s.seed) if world else None
-    first = Agent(s, h, chip=chip)
+    try:
+        first = Agent(s, h, chip=chip)
+    except CompileError as exc:
+        print(f"skipped {s.task} day {s.day} seed {s.seed}: {exc}", flush=True)
+        return {}
     state = first.plan({})
     while first.next_step(state) in ("explore", "shortlist"):
         state = {**state, **getattr(first, first.next_step(state))(state)}

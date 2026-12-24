@@ -120,3 +120,24 @@ def test_reply_parsing():
     for bad in ("not json", json.dumps(dict(subtype="success", is_error=False, result="hi"))):
         with pytest.raises(LLMError):
             parse_result(bad, 0)
+
+
+def test_a_qiskit_crash_costs_one_try_not_the_run(hist, monkeypatch):
+    """PyO3 panics derive from BaseException, so `except Exception` misses them."""
+    from shelflife import circuits
+    PanicException = type("PanicException", (BaseException,), {})
+    real, calls = circuits._compile, []
+
+    def flaky(task, v, target):
+        calls.append(v)
+        if len(calls) % 5 == 0:
+            raise PanicException("called `Option::unwrap()` on a `None` value")
+        return real(task, v, target)
+
+    monkeypatch.setattr(circuits, "_compile", flaky)
+    out = Agent(Settings(**SMALL), hist).run()
+    crashed = [v for v in out["versions"] if "does not compile" in v["why"]]
+    assert len(out["versions"]) == SMALL["versions"] and crashed
+    monkeypatch.setattr(circuits, "_compile", lambda *a: (_ for _ in ()).throw(KeyboardInterrupt()))
+    with pytest.raises(KeyboardInterrupt):  # a user's Ctrl+C still works
+        Agent(Settings(**{**SMALL, "seed": 6}), hist)

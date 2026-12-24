@@ -1,8 +1,12 @@
 """The single final run on the unseen chip, ibm_fez.
 
-It starts only if the rules are committed under the Git tag `rules-locked` and nothing
+It starts only if the rules are committed under the Git tag `rules-locked-2` and nothing
 that affects results has changed since, and it refuses to run twice. `--reproduce`
 repeats the same computation into runs/ and compares it with the saved rows.
+
+History: the first attempt, under the tag `rules-locked`, stopped after 3 minutes when
+Qiskit's router crashed. It saved and displayed no results. `rules-locked-2` adds only the
+handling of that crash; measures, thresholds, seeds and data are unchanged.
 """
 import json
 import subprocess
@@ -12,7 +16,7 @@ from pathlib import Path
 from common import grid, run_jobs
 from shelflife.chip import ROOT, SEALED_CHIP
 
-TAG, ROWS = "rules-locked", ROOT / "results" / "final_rows.json"
+TAG, ROWS = "rules-locked-2", ROOT / "results" / "final_rows.json"
 GUARDED = ["src/shelflife", "experiments/final.py", "experiments/common.py", "results/locked.json",
            "results/lifetimes.json", "data/processed/daily.parquet", "uv.lock"]
 
