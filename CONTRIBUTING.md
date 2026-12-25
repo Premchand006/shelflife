@@ -1,0 +1,39 @@
+# Contributing to ShelfLife
+
+Bug reports, questions, reviews of the statistics and pull requests are all welcome. You do not need a quantum computer or an API key.
+
+## Set up
+
+Install [uv](https://docs.astral.sh/uv/), fork the repository, then:
+
+```
+git clone https://github.com/<your-name>/shelflife
+cd shelflife
+uv sync
+uv run pytest
+```
+
+The tests take about a minute. Calibration data is included.
+
+## Good places to start
+
+- Issues labelled [good first issue](https://github.com/Premchand006/shelflife/labels/good%20first%20issue) or [help wanted](https://github.com/Premchand006/shelflife/labels/help%20wanted).
+- **Review the statistics.** The argument in [docs/statistics.md](docs/statistics.md) has had no expert review. Finding a mistake is as useful as adding a feature.
+- **Add a benchmark circuit** in `src/shelflife/circuits.py`.
+- **Improve the noise model** in `src/shelflife/noise.py` and `src/shelflife/world.py`.
+
+## Rules that protect the results
+
+1. **Nothing the agent uses may read the future or the hidden truth.** Only `evaluate.py` sees the true gain.
+2. **Only plain code approves a claim.** Language model text must never affect a verdict.
+3. **`ibm_fez` was the final test chip.** Do not tune on it. Use `ibm_marrakesh` and `ibm_kingston`.
+4. **Do not edit published results by hand.** `uv run shelflife reproduce` rebuilds them in about 5 minutes. If your change moves a number, say so in the pull request.
+5. **Leave the `rules-locked` tags alone.** They record what was fixed before the final run.
+
+The project page is generated. Change `experiments/build_site.py`, then run `uv run python experiments/build_site.py`.
+
+## Pull requests
+
+Keep each one to a single topic, add a test for new behaviour and explain why the change is needed. For a large change, open an issue first so we can agree on the approach.
+
+By contributing you agree that your work is released under the [MIT licence](LICENSE), and to follow the [code of conduct](CODE_OF_CONDUCT.md).

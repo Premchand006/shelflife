@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use ShelfLife or ShelfBench, please cite it as below."
+type: software
+title: "ShelfLife: expiry dates for quantum circuit improvements"
+abstract: "ShelfLife searches for better versions of a quantum circuit on a simulated chip driven by real IBM calibration history, tests each gain on fresh data, corrects for every version tried, and gives approved gains an expiry date."
+authors:
+  - name: "Prem Chand"
+    alias: Premchand006
+version: 0.1.0
+date-released: 2026-12-25
+license: MIT
+repository-code: "https://github.com/Premchand006/shelflife"
+url: "https://premchand006.github.io/shelflife/"
+keywords:
+  - quantum computing
+  - quantum circuit optimization
+  - qubit mapping
+  - calibration drift
+  - e-values
+  - Qiskit

@@ -10,10 +10,16 @@
 <meta property="og:title" content="ShelfLife: quantum circuit improvements with an expiry date">
 <meta property="og:description" content="Open-source agent that finds better quantum circuits, tests each gain on fresh data and gives it an expiry date. Built on real IBM calibration history.">
 <meta property="og:url" content="https://premchand006.github.io/shelflife/">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="ShelfLife">
+<meta property="og:image" content="https://premchand006.github.io/shelflife/assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="ShelfLife: quantum circuit improvements with an expiry date">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Prem Chand">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='3' fill='%230b7fab'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ShelfLife", "description": "Open-source agent that finds better quantum circuits, tests each gain on fresh data and gives it an expiry date. Built on real IBM calibration history.", "codeRepository": "https://github.com/Premchand006/shelflife", "url": "https://premchand006.github.io/shelflife/", "programmingLanguage": "Python", "author": {"@type": "Person", "name": "Premchand", "url": "https://github.com/Premchand006"}, "keywords": "quantum circuit optimization, qubit layout, calibration drift, e-values, Qiskit"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ShelfLife", "description": "Open-source agent that finds better quantum circuits, tests each gain on fresh data and gives it an expiry date. Built on real IBM calibration history.", "codeRepository": "https://github.com/Premchand006/shelflife", "url": "https://premchand006.github.io/shelflife/", "programmingLanguage": "Python", "image": "https://premchand006.github.io/shelflife/assets/social.png", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Prem Chand", "url": "https://github.com/Premchand006"}, "keywords": "quantum circuit optimization, qubit layout, calibration drift, e-values, Qiskit"}</script>
 <style>
 :root { --ink: #16202c; --muted: #55636f; --paper: #f6f8fa; --line: #cfd8e0; --blue: #0b7fab; --orange: #c2571a; }
 * { box-sizing: border-box; }
@@ -69,15 +75,15 @@ footer { padding: 3rem 0 4rem; color: var(--muted); font-size: .9375rem; }
 <div class="scroll"><table>
 <thead><tr><th scope="col">Method</th><th scope="col">Approved</th><th scope="col">False claims</th><th scope="col">Real wins kept</th></tr></thead>
 <tbody><tr><th scope="row">Trust today&#x27;s published data</th><td>30</td><td>93% (84–100%)</td><td>2% (0–7%)</td></tr><tr><th scope="row">Published data, 3 daily rechecks</th><td>9</td><td>78% (50–100%)</td><td>2% (0–7%)</td></tr><tr><th scope="row">Daily retests, same shots</th><td>54</td><td>6% (0–17%)</td><td>60% (36–75%)</td></tr><tr class=ours><th scope="row">ShelfLife</th><td>43</td><td>0% (0–18%)</td><td>52% (32–65%)</td></tr></tbody></table></div>
-<p class="note">Brackets are 95% intervals. The 43 approvals came from only 18 searches, so the ranges are wide. Earlier, separate tests in this project had used <code>ibm_fez</code> history, so it was held back from tuning but not completely unseen.</p>
-<p>Simple daily retests with the same number of shots did well too: 6% false and 60% of real wins kept. The difference is that ShelfLife's error limit holds by design, while the retest rule has none. In 200 simulated worlds where nothing was better, ShelfLife issued 0 certificates and the retest rule was fooled in 3.</p>
+<p class="note">Brackets are 95% intervals. The 43 approvals came from only 18 searches, so the ranges are wide. Those searches cluster in 10 two-week blocks; counting blocks instead, the range for ShelfLife's false claims is 0–31%. Earlier, separate tests in this project had used <code>ibm_fez</code> history, so it was held back from tuning but not completely unseen.</p>
+<p>Simple daily retests with the same number of shots did well too: 6% false and 60% of real wins kept. The difference is that ShelfLife's error limit holds by design, while the retest rule has none. In 200 simulated worlds where nothing was better, ShelfLife issued 0 certificates and the retest rule was fooled in 3, a difference small enough to be chance.</p>
 </section>
 
 <section>
 <h2>How long gains last</h2>
 <figure><svg viewBox="0 0 640 260" role="img" aria-label="Share of approved gains still true: 95% on day 2, 84% on day 7, 74% on day 14" font-size="13" fill="#55636f"><line x1="48" x2="570" y1="220.0" y2="220.0" stroke="#cfd8e0"/><text x="40" y="224.0" text-anchor="end">0%</text><line x1="48" x2="570" y1="118.0" y2="118.0" stroke="#cfd8e0"/><text x="40" y="122.0" text-anchor="end">50%</text><line x1="48" x2="570" y1="16.0" y2="16.0" stroke="#cfd8e0"/><text x="40" y="20.0" text-anchor="end">100%</text><text x="48.0" y="244" text-anchor="middle">day 0</text><text x="309.0" y="244" text-anchor="middle">day 7</text><text x="570.0" y="244" text-anchor="middle">day 14</text><line x1="122.6" x2="122.6" y1="16" y2="220" stroke="#c2571a" stroke-width="2" stroke-dasharray="6 4"/><text x="130.6" y="195.5" fill="#16202c">expiry date, day 2</text><path d="M48.0 16.0H85.3V16.0H122.6V25.6H159.9V25.6H197.1V25.6H234.4V35.0H271.7V49.3H309.0V49.3H346.3V58.6H383.6V58.6H420.9V58.6H458.1V58.6H495.4V58.6H532.7V68.2H570.0V68.2" fill="none" stroke="#0b7fab" stroke-width="2"/><text x="578.0" y="72.2" fill="#16202c">74%</text><rect x="34.0" y="16" width="28" height="204" fill="transparent"><title>Day 0: 100% still true</title></rect><rect x="71.3" y="16" width="28" height="204" fill="transparent"><title>Day 1: 100% still true</title></rect><rect x="108.6" y="16" width="28" height="204" fill="transparent"><title>Day 2: 95% still true</title></rect><rect x="145.9" y="16" width="28" height="204" fill="transparent"><title>Day 3: 95% still true</title></rect><rect x="183.1" y="16" width="28" height="204" fill="transparent"><title>Day 4: 95% still true</title></rect><rect x="220.4" y="16" width="28" height="204" fill="transparent"><title>Day 5: 91% still true</title></rect><rect x="257.7" y="16" width="28" height="204" fill="transparent"><title>Day 6: 84% still true</title></rect><rect x="295.0" y="16" width="28" height="204" fill="transparent"><title>Day 7: 84% still true</title></rect><rect x="332.3" y="16" width="28" height="204" fill="transparent"><title>Day 8: 79% still true</title></rect><rect x="369.6" y="16" width="28" height="204" fill="transparent"><title>Day 9: 79% still true</title></rect><rect x="406.9" y="16" width="28" height="204" fill="transparent"><title>Day 10: 79% still true</title></rect><rect x="444.1" y="16" width="28" height="204" fill="transparent"><title>Day 11: 79% still true</title></rect><rect x="481.4" y="16" width="28" height="204" fill="transparent"><title>Day 12: 79% still true</title></rect><rect x="518.7" y="16" width="28" height="204" fill="transparent"><title>Day 13: 74% still true</title></rect><rect x="556.0" y="16" width="28" height="204" fill="transparent"><title>Day 14: 74% still true</title></rect></svg>
 <figcaption>Share of the 43 approved gains on <code>ibm_fez</code> that had stayed at or above their promise every day so far.</figcaption></figure>
-<p>On this chip 95% were still true at the 2-day expiry date, against a target of 90%. Most lasted two weeks or more, but on the two chips used for tuning only 46% did. The date is short because it has to cover the gains that fail first.</p>
+<p>On this chip 95% were still true at the 2-day expiry date, against a target of 90%. Most lasted two weeks or more, but on the two chips used for tuning only 46% did. The date is short because it has to cover the gains that fail first. It is also uncertain: it rests on 31 tuning searches, and if each search on this chip counts equally, 89% were still true at expiry.</p>
 </section>
 
 <section>
@@ -96,7 +102,7 @@ footer { padding: 3rem 0 4rem; color: var(--muted); font-size: .9375rem; }
 <ul>
 <li>The sceptic beat random test choice by 14 proven wins over 210 searches. It did no better than giving all its shots to the Judge (difference 0).</li>
 <li>The language model has not been shown to help. In 6 searches its best circuits averaged +0.8 points, against +0.5 for evolution without it. That is too few to tell. The main results above use evolution alone.</li>
-<li>The proof that the Judge tolerates drift is our own and has not been reviewed. Nor has this project.</li>
+<li>The proof that the Judge tolerates drift is our own. No expert has reviewed it or this project yet.</li>
 </ul>
 </section>
 
@@ -107,7 +113,7 @@ cd shelflife
 uv sync
 uv run shelflife demo
 uv run shelflife dashboard</code></pre>
-<p>It runs on a normal laptop with no graphics card and no quantum computer. <a href="https://github.com/Premchand006/shelflife">Read the code on GitHub</a>, or start with <a href="https://github.com/Premchand006/shelflife/blob/main/docs/statistics.md">how the Judge works</a>.</p>
+<p>It runs on a normal laptop with no graphics card and no quantum computer. <a href="https://github.com/Premchand006/shelflife">Read the code on GitHub</a>, or start with <a href="https://github.com/Premchand006/shelflife/blob/main/docs/statistics.md">how the Judge works</a>. ShelfLife is free under the MIT licence, and <a href="https://github.com/Premchand006/shelflife/blob/main/CONTRIBUTING.md">contributions are welcome</a>.</p>
 </section>
 </main>
 <footer>

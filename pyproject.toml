@@ -3,6 +3,17 @@ name = "shelflife"
 version = "0.1.0"
 description = "Finds chip-specific quantum circuits, tries to disprove its own gains, and certifies survivors with an expiry date."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Prem Chand" }]
+keywords = ["quantum-computing", "qiskit", "quantum-circuit-optimization", "qubit-mapping", "calibration-drift", "e-values"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "qiskit==2.6.3",
@@ -20,6 +31,12 @@ dependencies = [
     "scipy==1.18.1",
     "tzdata",
 ]
+
+[project.urls]
+Homepage = "https://premchand006.github.io/shelflife/"
+Repository = "https://github.com/Premchand006/shelflife"
+Issues = "https://github.com/Premchand006/shelflife/issues"
+Changelog = "https://github.com/Premchand006/shelflife/blob/main/CHANGELOG.md"
 
 [project.scripts]
 shelflife = "shelflife.cli:main"

@@ -1,0 +1,16 @@
+name: Statistics or methods review
+description: Question or challenge the Judge, the expiry rule or a published number
+labels: [statistics]
+body:
+  - type: textarea
+    attributes:
+      label: Which claim, step or number?
+      description: Link to the line in docs/statistics.md, docs/preprint.md or the code.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What looks wrong or unclear?
+      description: A counterexample or a small simulation helps most.
+    validations:
+      required: true

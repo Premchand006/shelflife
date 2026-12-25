@@ -95,12 +95,14 @@ p2 = phase2["with gate errors"]
 null = tuning["null"]["forced"]
 sk, skn = tuning["skeptic_vs_random"], tuning["skeptic_vs_none"]
 gain = llm["mean_best_true_gain"]
+SOCIAL_ALT = "ShelfLife: quantum circuit improvements with an expiry date"
 title = "ShelfLife: quantum circuit improvements with an expiry date"
 desc = (f"Open-source agent that finds better quantum circuits, tests each gain on fresh data and gives it an "
         "expiry date. Built on real IBM calibration history.")
 schema = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ShelfLife", "description": desc,
           "codeRepository": REPO, "url": SITE, "programmingLanguage": "Python",
-          "author": {"@type": "Person", "name": "Premchand", "url": "https://github.com/Premchand006"},
+          "image": SITE + "assets/social.png", "license": "https://opensource.org/license/mit",
+          "author": {"@type": "Person", "name": "Prem Chand", "url": "https://github.com/Premchand006"},
           "keywords": "quantum circuit optimization, qubit layout, calibration drift, e-values, Qiskit"}
 
 html = f"""<!DOCTYPE html>
@@ -115,7 +117,13 @@ html = f"""<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{SITE}">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="ShelfLife">
+<meta property="og:image" content="{SITE}assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{SOCIAL_ALT}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Prem Chand">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='3' fill='%230b7fab'/%3E%3C/svg%3E">
 <script type="application/ld+json">{json.dumps(schema).replace("</", "<\\/")}</script>
@@ -174,15 +182,15 @@ footer {{ padding: 3rem 0 4rem; color: var(--muted); font-size: .9375rem; }}
 <div class="scroll"><table>
 <thead><tr><th scope="col">Method</th><th scope="col">Approved</th><th scope="col">False claims</th><th scope="col">Real wins kept</th></tr></thead>
 <tbody>{table}</tbody></table></div>
-<p class="note">Brackets are 95% intervals. The {ours["approved"]} approvals came from only {cert["searches_with_one"]} searches, so the ranges are wide. Earlier, separate tests in this project had used <code>ibm_fez</code> history, so it was held back from tuning but not completely unseen.</p>
-<p>Simple daily retests with the same number of shots did well too: {pct(rival["false_rate"])} false and {pct(rival["real_kept"])} of real wins kept. The difference is that ShelfLife's error limit holds by design, while the retest rule has none. In {null["runs"]} simulated worlds where nothing was better, ShelfLife issued {null["issued"]} certificates and the retest rule was fooled in {null["rival_issued"]}.</p>
+<p class="note">Brackets are 95% intervals. The {ours["approved"]} approvals came from only {cert["searches_with_one"]} searches, so the ranges are wide. Those searches cluster in 10 two-week blocks; counting blocks instead, the range for ShelfLife's false claims is 0–31%. Earlier, separate tests in this project had used <code>ibm_fez</code> history, so it was held back from tuning but not completely unseen.</p>
+<p>Simple daily retests with the same number of shots did well too: {pct(rival["false_rate"])} false and {pct(rival["real_kept"])} of real wins kept. The difference is that ShelfLife's error limit holds by design, while the retest rule has none. In {null["runs"]} simulated worlds where nothing was better, ShelfLife issued {null["issued"]} certificates and the retest rule was fooled in {null["rival_issued"]}, a difference small enough to be chance.</p>
 </section>
 
 <section>
 <h2>How long gains last</h2>
 <figure>{survival(cert["survival"])}
 <figcaption>Share of the {cert["issued"]} approved gains on <code>ibm_fez</code> that had stayed at or above their promise every day so far.</figcaption></figure>
-<p>On this chip {pct(cert["true_at_expiry"])} were still true at the {DAYS}-day expiry date, against a target of 90%. Most lasted two weeks or more, but on the two chips used for tuning only {pct(tuned_14)} did. The date is short because it has to cover the gains that fail first.</p>
+<p>On this chip {pct(cert["true_at_expiry"])} were still true at the {DAYS}-day expiry date, against a target of 90%. Most lasted two weeks or more, but on the two chips used for tuning only {pct(tuned_14)} did. The date is short because it has to cover the gains that fail first. It is also uncertain: it rests on 31 tuning searches, and if each search on this chip counts equally, 89% were still true at expiry.</p>
 </section>
 
 <section>
@@ -201,7 +209,7 @@ footer {{ padding: 3rem 0 4rem; color: var(--muted); font-size: .9375rem; }}
 <ul>
 <li>The sceptic beat random test choice by {sk["extra_proven_real_wins"]} proven wins over 210 searches. It did no better than giving all its shots to the Judge (difference {skn["extra_proven_real_wins"]}).</li>
 <li>The language model has not been shown to help. In {llm["searches"]} searches its best circuits averaged {100 * gain["llm"]:+.1f} points, against {100 * gain["evolution"]:+.1f} for evolution without it. That is too few to tell. The main results above use evolution alone.</li>
-<li>The proof that the Judge tolerates drift is our own and has not been reviewed. Nor has this project.</li>
+<li>The proof that the Judge tolerates drift is our own. No expert has reviewed it or this project yet.</li>
 </ul>
 </section>
 
@@ -212,7 +220,7 @@ cd {REPO.rsplit("/", 1)[-1]}
 uv sync
 uv run shelflife demo
 uv run shelflife dashboard</code></pre>
-<p>It runs on a normal laptop with no graphics card and no quantum computer. <a href="{REPO}">Read the code on GitHub</a>, or start with <a href="{REPO}/blob/main/docs/statistics.md">how the Judge works</a>.</p>
+<p>It runs on a normal laptop with no graphics card and no quantum computer. <a href="{REPO}">Read the code on GitHub</a>, or start with <a href="{REPO}/blob/main/docs/statistics.md">how the Judge works</a>. ShelfLife is free under the MIT licence, and <a href="{REPO}/blob/main/CONTRIBUTING.md">contributions are welcome</a>.</p>
 </section>
 </main>
 <footer>
