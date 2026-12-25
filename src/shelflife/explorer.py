@@ -95,7 +95,7 @@ def prompt(task: str, qasm: str, n: int, snap: Snapshot, best: list[tuple[Versio
 
 
 def parse_ideas(reply: dict, n: int, snap: Snapshot, seed: int) -> tuple[list[Version], list[str]]:
-    """Valid versions, and the reason each other idea was refused (R4)."""
+    """Valid versions, and the reason each other idea was refused."""
     good, bad = [], []
     for k, idea in enumerate(reply.get("ideas", [])):
         try:

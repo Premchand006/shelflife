@@ -1,4 +1,4 @@
-"""R2: fit the hidden-fault size so the simulator is as wrong as it is on real chips.
+"""Fit the hidden-fault size so the simulator is as wrong as it is on real chips.
 
 Reference: mean of (simulated - hardware) fidelity over qbench's 12-circuit mix on
 two IBM chips is 0.1004, from its published per-circuit table. Here the same mix is

@@ -55,7 +55,7 @@ def independent_fidelity(task, comp, trials=3):
 @needs_data
 @pytest.mark.parametrize("task", TASKS)
 def test_checker_accepts_good_and_rejects_every_broken_circuit(task, hist):
-    """R5. "Broken" is decided by independent simulation: deleting a gate that only
+    """Independent simulation decides what counts as broken: deleting a gate that only
     touches an idle |0> qubit is harmless, and the checker may accept that."""
     target, broken = target_for(hist.snapshot(60)), 0
     for v in (Version(None, 3, 1), Version(None, 1, 2, "commute"), Version(None, 2, 3, "inverse"),

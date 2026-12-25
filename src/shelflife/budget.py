@@ -1,4 +1,4 @@
-"""Shot budget: every hardware-like test must be paid for before it runs (R3)."""
+"""Shot budget: every hardware-like test must be paid for before it runs."""
 
 from __future__ import annotations
 

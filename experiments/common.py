@@ -66,7 +66,8 @@ def run_jobs(jobs):
 
 
 def grid(chips, runs_per_chip, seed0=0, **kw) -> list[Settings]:
-    """Days are spread evenly over history, one start per 7-day slot or wider."""
+    """Days are spread evenly over history. More runs means closer starts: 1 to 3 days
+    apart in the final run, so nearby searches share the same chip weather."""
     out = []
     for c in chips:
         days = np.linspace(14, 316 - 26, runs_per_chip).astype(int)

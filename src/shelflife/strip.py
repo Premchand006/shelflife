@@ -73,8 +73,9 @@ def story(c: dict) -> str:
     days, last = c["events"][-1]["day"] - c["issued_day"], c["events"][-1]
     renewed = sum(e["kind"] == "renewed" for e in c["events"])
     text = (f"ShelfLife tried {c['versions_tried']} versions of {c['task_name']} on {c['chip']}. "
-            f"This one gives a correct answer at least {100 * c['gain_lower_bound']:.1f} percentage points more "
-            f"often than Qiskit's best, and was expected to stay that way for {c['shelf_life']} days. ")
+            f"This one beat Qiskit's best in testing. ShelfLife promised at least "
+            f"{100 * c['gain_lower_bound']:.1f} percentage points more correct answers, and forecast that this "
+            f"would last {c['shelf_life']} days. ")
     if renewed:
         text += f"It passed a fresh proof and was renewed {renewed} time{'s' * (renewed > 1)}. "
     if c["status"] == "cancelled":

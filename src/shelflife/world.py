@@ -2,7 +2,7 @@
 
 The agent sees published calibration. Running a circuit samples from a hidden
 truth: smoothed next-day calibration, multiplied by persistent and drifting
-per-edge faults, plus coherent over-rotation and spectator crosstalk (R2).
+per-edge faults, plus coherent over-rotation and spectator crosstalk.
 """
 
 from __future__ import annotations
@@ -150,6 +150,27 @@ class NoGainChip(HiddenChip):
 
     def true_success(self, key, circuit, correct, day):
         return 0.7 + 0.1 * float(np.sin(day / 3))
+
+
+class DriftingGainChip(HiddenChip):
+    """Every circuit's gain wanders from day to day around ``centre``; the baseline's does not."""
+
+    baseline: str = "old"
+    centre: float = 0.01
+    spread: float = 0.03
+    memory: float = 0.5
+
+    def true_success(self, key, circuit, correct, day):
+        return 0.6 + 0.1 * float(np.sin(day / 3)) + (0.0 if key == self.baseline else self._gain(key)[day])
+
+    def _gain(self, key) -> np.ndarray:
+        if key not in self._cache:
+            seed = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big")
+            z, k = np.random.default_rng(seed).normal(size=self.history.n_days), self.memory
+            for d in range(1, len(z)):
+                z[d] = k * z[d - 1] + np.sqrt(1 - k * k) * z[d]
+            self._cache[key] = self.centre + self.spread * z
+        return self._cache[key]
 
 
 class KnownGainChip(HiddenChip):

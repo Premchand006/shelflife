@@ -1,4 +1,4 @@
-"""Claude Haiku 5.5 through ``claude -p``. Every reply is saved, so no call repeats (R10, R12).
+"""Claude Haiku 5.5 through ``claude -p``. Every reply is saved, so no call repeats.
 
 Billing: the child process uses the signed-in plan. ANTHROPIC_API_KEY is removed from
 its environment because ``-p`` would otherwise always bill that key. The paid backup is

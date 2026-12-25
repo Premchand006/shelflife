@@ -1,4 +1,4 @@
-"""Certificates and their life cycle (R9).
+"""Certificates and their life cycle.
 
 Days are integer indices into the chip's history. A certificate is only ever
 changed through the methods here, and each change appends an event that says why.

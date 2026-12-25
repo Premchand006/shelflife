@@ -1,4 +1,4 @@
-"""Twin panel: score every version under three noise models, not just one (R6)."""
+"""Twin panel: score every version under three noise models, not just one."""
 
 from __future__ import annotations
 

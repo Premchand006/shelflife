@@ -1,4 +1,4 @@
-"""Skeptic: buys the tests most likely to change its mind about a claim (R7).
+"""Skeptic: buys the tests most likely to change its mind about a claim.
 
 Plain code keeps the score. Every claim's gain is modelled as
 

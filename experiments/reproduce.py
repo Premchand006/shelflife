@@ -1,4 +1,4 @@
-"""One command that rebuilds every table and checks it against the saved copy (R12).
+"""One command that rebuilds every table and checks it against the saved copy.
 
 Default: tables from saved rows and saved LLM replies, about 5 minutes.
 --full: also repeats the final simulations, about 15 more minutes.

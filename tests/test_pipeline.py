@@ -47,7 +47,7 @@ def llm_agent(hist, tmp, fake, **kw):
 
 
 def test_run_stopped_by_a_usage_limit_resumes_without_repeating_calls(hist, tmp_path):
-    """R10."""
+    """A stopped run resumes without repeating any LLM call."""
     snap = hist.snapshot(60)
     whole = FakeModel(snap)
     expected = llm_agent(hist, tmp_path / "a", whole).run()
@@ -67,7 +67,7 @@ def test_run_stopped_by_a_usage_limit_resumes_without_repeating_calls(hist, tmp_
 
 
 def test_changing_the_llm_text_never_changes_a_verdict(hist, tmp_path):
-    """R8. Same choices, very different words."""
+    """Same choices, very different words."""
     snap = hist.snapshot(60)
     a = llm_agent(hist, tmp_path / "a", FakeModel(snap)).run()
     b = llm_agent(hist, tmp_path / "b", FakeModel(
@@ -81,7 +81,7 @@ def test_llm_limits_are_clamped_and_bad_ideas_counted(hist, tmp_path):
     assert out["ideas"]["offered"] == 30 and out["ideas"]["valid"] == 27
     assert all("twice" in r for r in out["ideas"]["refused"])
     assert all(set(v["scores"]) == {"published", "pessimistic", "two_week_median"}
-               for v in out["versions"] if v["ok"])  # R6
+               for v in out["versions"] if v["ok"])
 
 
 def test_budget_is_never_exceeded_and_offline_mode_never_calls(hist, tmp_path):
@@ -92,7 +92,7 @@ def test_budget_is_never_exceeded_and_offline_mode_never_calls(hist, tmp_path):
 
 
 def test_agent_never_reads_a_later_day(hist, monkeypatch):
-    """R1 at pipeline level: the search result is unchanged if the future is scrambled."""
+    """The search result is unchanged if the future is scrambled."""
     import copy
     altered = copy.deepcopy(hist)
     for name in ("t1", "t2", "sx", "p01", "p10", "cz"):

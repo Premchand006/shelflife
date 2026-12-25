@@ -409,7 +409,7 @@ class Agent:
         return {**state, **self.decide(state)}
 
     def run_resumable(self, checkpoint: Path, thread: str) -> State:
-        """Run under LangGraph; call again with the same thread to continue (R10)."""
+        """Run under LangGraph; call again with the same thread to continue."""
         from langgraph.checkpoint.sqlite import SqliteSaver
         from langgraph.graph import END, START, StateGraph
 

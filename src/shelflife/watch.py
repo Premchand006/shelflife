@@ -1,4 +1,4 @@
-"""Expiry watch: cheap retests that renew, cancel or expire a certificate (R9)."""
+"""Expiry watch: cheap retests that renew, cancel or expire a certificate."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""The dashboard must run and explain a certificate of every kind (R11)."""
+"""The dashboard must run and explain a certificate of every kind."""
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Benchmark circuits, compiled versions, and the same-job proof (R4, R5)."""
+"""Benchmark circuits, compiled versions, and the same-job proof."""
 
 from __future__ import annotations
 

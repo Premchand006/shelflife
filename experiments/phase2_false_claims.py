@@ -1,9 +1,9 @@
-"""Phase 2 gate: how often are "improvements" on published data false?
+"""How often are "improvements" on published data false?
 
 Each day the 10 best 10-qubit lines are compared with the best line of the week
 before. A claim is a pick that beats that baseline today. It is false if it does
 not beat it on average over days 5 to 10. Rechecks are the following k days.
-Stop rule (PRD): under 20% false at zero rechecks means the idea must change.
+Stop rule: under 20% false at zero rechecks means the idea must change.
 """
 import json
 from pathlib import Path

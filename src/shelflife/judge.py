@@ -76,7 +76,7 @@ class Verdict:
     approved: bool
     log_e: float
     mean_gain: float
-    lower_bound: float  # e-BY bound if approved, else the bound at level alpha/tries
+    lower_bound: float  # e-BY bound if approved, else at level alpha * max(approved, 1) / tries
     batches: int
 
 

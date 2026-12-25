@@ -171,7 +171,7 @@ class ChipHistory:
 
 
 class Replay:
-    """The only view of chip history an agent gets: today and the past (R1)."""
+    """The only view of chip history an agent gets: today and the past."""
 
     def __init__(self, history: ChipHistory, start_day: int):
         self.__history = history

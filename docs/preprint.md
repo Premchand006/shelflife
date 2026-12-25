@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Automated search finds quantum circuit layouts that look better on current calibration data, but many of these gains are selection effects or fade as the device drifts. We present ShelfBench, a simulator that replays public IBM calibration history with hidden faults, and ShelfLife, an agent that approves a gain only on fresh paired data, corrects for every version tried, and attaches an expiry date learned from earlier gains. On a held-back device, 0 of 43 approved gains were false (95% interval 0–18%, by search), 52% of real gains were kept (32–65%), and 95% still held at a two-day expiry date (87–100%). A simple rule of daily retests with equal shots was close: 6% false and 60% kept. All results are simulated.
+Automated search finds quantum circuit layouts that look better on current calibration data, but many of these gains are selection effects or fade as the device drifts. We present ShelfBench, a simulator that replays public IBM calibration history with hidden faults, and ShelfLife, an agent that approves a gain only on fresh paired data, corrects for every version tried, and attaches an expiry date learned from earlier gains. On a held-back device, 0 of 43 approved gains were false (95% interval 0–18% by search, 0–31% by two-week block), 52% of real gains were kept (32–65%), and 95% still held at a two-day expiry date (87–100%). A simple rule of daily retests with equal shots was close: 6% false and 60% kept. All results are simulated.
 
 ## 1. How often are found improvements false?
 
@@ -31,9 +31,9 @@ Measures, seeds and thresholds were committed before `ibm_fez` was opened. A fir
 | Daily retests, equal shots | 54 | 6% (0–17%) | 60% (36–75%) |
 | ShelfLife | 43 | 0% (0–18%) | 52% (32–65%) |
 
-**Self-checks.** In 200 worlds with no real gain, ShelfLife issued no certificate, and the retest rule approved something in 3. With planted four-point gains it found 87% and overstated none.
+**Self-checks.** In 200 worlds with no real gain, ShelfLife issued no certificate, and the retest rule approved something in 3. That difference could be chance (exact paired test, p = 0.25). Both circuits drift together in these worlds, so the gain itself stays at zero; a separate unit test covers gains that drift around the one-point threshold. With planted four-point gains it found 87% and overstated none.
 
-**Lifetimes.** On `ibm_fez`, 74% of approved gains kept their promise for 14 days. On the tuning devices 46% did. Expiry accuracy may therefore not transfer to every device.
+**Lifetimes.** On `ibm_fez`, 74% of approved gains kept their promise for 14 days. On the tuning devices 46% did. Expiry accuracy may therefore not transfer to every device. The 95% still true at expiry counts claims; if each search counts equally it is 89%, just under the 90% target.
 
 **Shot budget.** With 60,000 shots ShelfLife kept 27% of real gains, still with none false in 22 approvals.
 
@@ -44,9 +44,11 @@ Measures, seeds and thresholds were committed before `ibm_fez` was opened. A fir
 ## 5. Limitations
 
 - Results depend on the fault model. No circuit was run on hardware.
-- Only 18 of 149 final searches gave a certificate, so the intervals are wide.
+- Only 18 of 149 final searches gave a certificate, so the intervals are wide. These 18 fall in only 10 two-week blocks.
+- The locked plan specified block-bootstrap intervals. A bootstrap of zero events always gives zero width, so the interval for ShelfLife's false claims uses an exact formula instead. After the final run we changed it from counting claims to counting searches, which made it wider. Counting two-week blocks gives 0–31%.
+- The error limit applies to the false share per search, averaged over searches. It does not limit the pooled share in the table.
 - The promise is much smaller than the measured gain.
-- Early gains learned from the same weeks are dependent, so the expiry forecast has no formal guarantee.
+- Early gains learned from the same weeks are dependent, so the expiry forecast has no formal guarantee. The 79 lifetimes come from 31 searches. Using one random claim per search, the same rule gives 0 days in 43% of draws, 1 in 35% and 2 in 22%.
 
 ## 6. Related work
 

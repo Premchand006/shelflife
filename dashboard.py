@@ -59,8 +59,8 @@ with st.expander("Everything that happened, with reasons"):
                                for e in c["events"]]), hide_index=True, width="stretch")
 with st.expander("What the certificate contains"):
     st.write(f"Chip data from {c['calibration_date']}. Same-job proof: {c['equivalence'].replace('_', ' ')}. "
-             f"The rule that approved it keeps false approvals at or below "
-             f"{100 * (1 - c['confidence']):.0f}% on average.")
+             f"Averaged over searches, the approval rule keeps the false share of each "
+             f"search's approvals at or below {100 * (1 - c['confidence']):.0f}%.")
     st.write(f"New circuit uses qubits {', '.join(map(str, c['candidate_layout']))}. "
              f"Qiskit's best uses {', '.join(map(str, c['baseline_layout']))}.")
     st.download_button("Download certificate", json.dumps(c, indent=1), f"certificate-{c['id']}.json",
