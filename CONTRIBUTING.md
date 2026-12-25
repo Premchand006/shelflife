@@ -19,7 +19,7 @@ The tests take about a minute. Calibration data is included.
 
 - Issues labelled [good first issue](https://github.com/Premchand006/shelflife/labels/good%20first%20issue) or [help wanted](https://github.com/Premchand006/shelflife/labels/help%20wanted).
 - **Review the statistics.** The argument in [docs/statistics.md](docs/statistics.md) has had no expert review. Finding a mistake is as useful as adding a feature.
-- **Add a benchmark circuit** in `src/shelflife/circuits.py`.
+- **Add a benchmark circuit.** [Issue 4](https://github.com/Premchand006/shelflife/issues/4) explains how to do it without changing the published experiments.
 - **Improve the noise model** in `src/shelflife/noise.py` and `src/shelflife/world.py`.
 
 ## Rules that protect the results
