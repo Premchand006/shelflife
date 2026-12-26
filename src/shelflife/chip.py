@@ -7,6 +7,8 @@ uses ``observed_time`` (when a value became visible), never ``calibrated_time``.
 from __future__ import annotations
 
 import hashlib
+import os
+import sys
 from dataclasses import dataclass
 from datetime import date
 from functools import cached_property
@@ -23,12 +25,32 @@ DATA_URL = (
 DATA_SHA256 = "9d749695ccec8d26c34f21b3c34cbabfa3797ddafc65d8bd9d871c6e7dc62e94"
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data" / "raw" / "calibration.parquet"
-DAILY = ROOT / "data" / "processed" / "daily.parquet"
+
+
+def data_folder() -> Path:
+    """SHELFLIFE_DATA if set, else the repo's data/, else a cache folder for this user."""
+    if chosen := os.environ.get("SHELFLIFE_DATA"):
+        return Path(chosen).expanduser().resolve()
+    if (ROOT / "data").is_dir() and (ROOT / "pyproject.toml").exists():
+        return ROOT / "data"
+    if sys.platform == "win32":
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Caches"
+    else:
+        base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    return base / "shelflife"
+
+
+DATA = data_folder()
+RAW = DATA / "raw" / "calibration.parquet"  # pinned: v1's results depend on these two
+DAILY = DATA / "processed" / "daily.parquet"
+LIVE = DATA / "live" / "daily.parquet"  # newest version, from `shelflife fetch --latest`
 
 FIRST_DAY, LAST_DAY = date(2026, 2, 1), date(2026, 12, 14)  # marrakesh stops on 15 Dec
 TUNING_CHIPS = ("ibm_marrakesh", "ibm_kingston")
 SEALED_CHIP = "ibm_fez"
+CHIPS = (*TUNING_CHIPS, SEALED_CHIP)
 
 QUBIT_FAMILIES = ("T1", "T2", "sx_error", "prob_meas0_prep1", "prob_meas1_prep0")
 
@@ -49,13 +71,15 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def prepare(raw: Path = RAW, out: Path = DAILY) -> Path:
+def prepare(raw: Path | list[Path] = RAW, out: Path = DAILY) -> Path:
     """Condense the raw event log to the last published value per property per day.
 
     Only the columns named here are read, so the non-commercial ``SN`` column is
     never touched.
     """
     out.parent.mkdir(parents=True, exist_ok=True)
+    text = lambda p: "'" + p.as_posix().replace("'", "''") + "'"
+    files = "[" + ", ".join(map(text, raw if isinstance(raw, list) else [raw])) + "]"
     con = duckdb.connect()
     con.execute("SET TimeZone='UTC'")
     families = ", ".join(f"'{f}'" for f in (*QUBIT_FAMILIES, "cz_error"))
@@ -72,7 +96,7 @@ def prepare(raw: Path = RAW, out: Path = DAILY) -> Path:
                    CASE WHEN property_family IN ('T1','T2') AND value < 0.002
                         THEN value * 1e6 ELSE value END AS value,
                    is_failure_ceiling AS failed, observed_time, calibrated_time
-            FROM read_parquet('{raw.as_posix()}')
+            FROM read_parquet({files})
             WHERE property_family IN ({families})
               AND backend IN ('ibm_marrakesh','ibm_kingston','ibm_fez')
           )
@@ -83,7 +107,7 @@ def prepare(raw: Path = RAW, out: Path = DAILY) -> Path:
                          (observed_time, calibrated_time)) FILTER (WHERE NOT failed) AS ok_value,
                  arg_max(failed, (observed_time, calibrated_time)) AS failed
           FROM src GROUP BY ALL ORDER BY backend, family, a, b, day
-        ) TO '{out.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)
+        ) TO {text(out)} (FORMAT PARQUET, COMPRESSION ZSTD)
         """
     )
     con.close()
@@ -122,7 +146,7 @@ class Snapshot:
 class ChipHistory:
     """The whole history of one chip. For the simulator and evaluation code only."""
 
-    def __init__(self, chip: str, unseal: bool = False, path: Path = DAILY):
+    def __init__(self, chip: str, unseal: bool = False, path: Path = DAILY, last_day: date = LAST_DAY):
         if chip == SEALED_CHIP and not unseal:
             raise SealedChipError(f"{chip} is reserved for the final run")
         self.chip = chip
@@ -132,7 +156,7 @@ class ChipHistory:
             params=[str(path), chip],
         ).df()
         con.close()
-        self.n_days = (LAST_DAY - FIRST_DAY).days + 1
+        self.n_days = (last_day - FIRST_DAY).days + 1
         self.n_qubits = int(max(df.a.max(), df.b.max())) + 1
         idx = (df.day.to_numpy().astype("datetime64[D]") - np.datetime64(FIRST_DAY)).astype(int)
         df = df.assign(i=np.clip(idx, 0, None))

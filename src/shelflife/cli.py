@@ -1,4 +1,4 @@
-"""Command line: shelflife fetch | demo | dashboard | run | show | reproduce"""
+"""Keep a compiled quantum circuit, or recompile it today? Replays real IBM calibration data."""
 
 from __future__ import annotations
 
@@ -7,29 +7,73 @@ import json
 import os
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 
-from .chip import DAILY, DATA_SHA256, DATA_URL, RAW, ROOT, prepare, sha256
+from .chip import CHIPS, ROOT
 
 
-def fetch(_):
-    """Download the pinned calibration history, verify it, and build the daily table."""
-    if not RAW.exists() or sha256(RAW) != DATA_SHA256:
-        RAW.parent.mkdir(parents=True, exist_ok=True)
-        part = RAW.with_suffix(".part")
-        print("Downloading 125 MB of chip history...")
-        with urllib.request.urlopen(DATA_URL, timeout=60) as r, open(part, "wb") as f:
-            while block := r.read(1 << 20):
-                f.write(block)
-        if sha256(part) != DATA_SHA256:
-            part.unlink()
-            raise SystemExit("The download does not match the pinned file, so it was deleted. Try again.")
-        part.replace(RAW)
-    print("Verified. Building", prepare().relative_to(ROOT))
+def fetch(a):
+    """Get the pinned chip history behind the published results, or the newest version."""
+    from .fetch import DataError, fetch_latest, fetch_pinned
+    try:
+        path = fetch_latest() if a.latest else fetch_pinned()
+    except (DataError, OSError) as exc:
+        raise SystemExit(f"Could not fetch the data: {exc}.")
+    print("Ready:", path)
+
+
+def bad_input(message):
+    """Say what is wrong with the user's input and leave with code 2."""
+    print(f"shelflife: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+def save(a):
+    from . import bundle, fetch
+    if a.chip not in CHIPS:
+        bad_input(f"unknown chip {a.chip!r}. Choose from {', '.join(CHIPS)}.")
+    try:
+        qc = bundle.read_circuit(Path(a.file))
+        h = fetch.newest_history(a.chip)
+        day = bundle.pick_day(h, a.day, a.date)
+        made = bundle.make(qc, h, day)
+        made.write(Path(a.out))
+    except (bundle.InputError, fetch.DataError) as exc:
+        bad_input(f"{exc}.")
+    print(f"Compiled for {a.chip} on {bundle.day_date(day)} (day {day}) and proven to do the same job.")
+    print(f"Saved to {a.out}. Next: shelflife check {a.out}")
+
+
+def check(a):
+    from . import bundle, fetch
+    try:
+        b = bundle.read_bundle(Path(a.file))
+        h = fetch.newest_history(b.chip)
+        day = None if a.day is None and a.date is None else bundle.pick_day(h, a.day, a.date)
+        answer, new = bundle.check(b, h, day, want_new=bool(a.out))
+        if a.out and new:
+            new.write(Path(a.out))
+        if a.badge:
+            bundle.attempt(lambda: Path(a.badge).write_text(json.dumps(bundle.badge(answer)) + "\n", encoding="utf-8"),
+                           f"{a.badge} could not be written")
+    except (bundle.InputError, fetch.DataError) as exc:
+        bad_input(f"{exc}.")
+    if a.json:
+        print(json.dumps(answer.to_dict(), indent=1))
+        return
+    print(f"{answer.answer}: {answer.reason}")
+    if answer.warning:
+        print(answer.warning)
+    print(f"Chip: {answer.chip}. Answer for: {answer.date}. Compiled on: {answer.compiled_on}. "
+          f"Newest data here: {answer.data_date}.")
+    if a.out:
+        print(f"Saved the new version to {a.out}." if new else "No new version was saved.")
+    else:
+        print(f"Next: {answer.next_step}")
 
 
 def run(a):
+    need_clone()
     from .circuits import TASKS
     if a.circuit not in TASKS:
         a.parser.error(f"unknown circuit {a.circuit!r}. Choose from {', '.join(TASKS)}.")
@@ -95,9 +139,18 @@ def show(a):
         print(f"  day {e['day']}: {e['kind']}: {e['reason']}")
 
 
-def script(name, *args):
-    if not (ROOT / "experiments" / name).exists():
+def need_clone():
+    if not (ROOT / "experiments").is_dir():
         raise SystemExit("This command needs a clone of https://github.com/Premchand006/shelflife")
+
+
+def dashboard(_):
+    need_clone()
+    raise SystemExit(subprocess.call([sys.executable, "-m", "streamlit", "run", str(ROOT / "dashboard.py")]))
+
+
+def script(name, *args):
+    need_clone()
     raise SystemExit(subprocess.call([sys.executable, str(ROOT / "experiments" / name), *args]))
 
 
@@ -105,14 +158,30 @@ def main():
     p = argparse.ArgumentParser(prog="shelflife", description=__doc__)
     p.add_argument("--verbose", action="store_true", help="show warnings from the proof tool")
     sub = p.add_subparsers(required=True)
-    sub.add_parser("fetch", help="download and prepare chip history").set_defaults(fn=fetch)
+    v = sub.add_parser("save", help="compile a circuit for one chip and day, and save it as a .shelf file")
+    v.add_argument("file", help="OpenQASM 2, OpenQASM 3 or QPY")
+    v.add_argument("--chip", required=True, help=", ".join(CHIPS))
+    v.add_argument("-o", "--out", required=True, help="the .shelf file to write")
+    v.set_defaults(fn=save)
+    c = sub.add_parser("check", help="keep the saved circuit, or recompile it?")
+    c.add_argument("file", help="a .shelf file made by `save`")
+    c.add_argument("--json", action="store_true", help="print the answer as JSON")
+    c.add_argument("--badge", metavar="FILE", help="write a shields.io badge file")
+    c.add_argument("--out", metavar="FILE", help="save the version compiled for this day, whatever the answer")
+    c.set_defaults(fn=check)
+    for q in (v, c):
+        when = q.add_mutually_exclusive_group()
+        when.add_argument("--day", type=int, help="day number, counted from 0 on 1 February 2026")
+        when.add_argument("--date", help="YYYY-MM-DD. Without a day or date, the newest data is used")
+    f = sub.add_parser("fetch", help="download chip history")
+    f.add_argument("--latest", action="store_true", help="the newest version, kept apart from the pinned one")
+    f.set_defaults(fn=fetch)
     d = sub.add_parser("demo", help="show saved certificates and how they ended")
     d.add_argument("--full", action="store_true", help="run the searches again, a few minutes")
     d.set_defaults(fn=demo)
     sub.add_parser("reproduce", help="rebuild every table from saved LLM replies").set_defaults(
         fn=lambda a: script("reproduce.py"))
-    sub.add_parser("dashboard", help="open the dashboard").set_defaults(fn=lambda a: sys.exit(
-        subprocess.call([sys.executable, "-m", "streamlit", "run", str(ROOT / "dashboard.py")])))
+    sub.add_parser("dashboard", help="open the dashboard").set_defaults(fn=dashboard)
     r = sub.add_parser("run", help="search for and certify one circuit")
     r.add_argument("--circuit", default="bv-6", help="for example bv-6, ghz-8 or qft-5")
     r.add_argument("--chip", choices=("ibm_kingston", "ibm_marrakesh"), default="ibm_kingston")
