@@ -1,0 +1,49 @@
+{
+ "question": "Can recent chip history tell you when recompiling will help, and when it will hurt?",
+ "chip": "ibm_fez",
+ "platform": "Linux",
+ "circuits": [
+  "ghz-3",
+  "ghz-5",
+  "ghz-8",
+  "bv-4",
+  "bv-6",
+  "bv-8",
+  "grover-3",
+  "grover-4",
+  "grover-5",
+  "qft-3",
+  "qft-5",
+  "qft-7"
+ ],
+ "ages": [
+  7,
+  14,
+  28
+ ],
+ "test_days": "range(20, n_days - 7, 7)",
+ "rule": {
+  "window_days": 14,
+  "margin": 0.005,
+  "code": "src/shelflife/decide.py",
+  "text": "Score both circuits on the median of the last 14 days. KEEP if the gain is zero or less, RECOMPILE if it is above 0.005, otherwise NOT SURE. NOT SURE counts as keep."
+ },
+ "measures": {
+  "true_gain": "simulated success of the new circuit minus the old one, on the rates published the next day",
+  "recompiles": "share of decisions where the policy recompiles",
+  "helped": "share of all decisions where the policy recompiles and the true gain is above 0.01",
+  "hurt": "share of all decisions where the policy recompiles and the true gain is below -0.01",
+  "average_gain": "mean true gain over all decisions, counting 0 when the policy keeps",
+  "intervals": "bootstrap over 4-week blocks of days within each chip"
+ },
+ "pass_mark": {
+  "age": 14,
+  "hurt_at_most_this_share_of_always": 0.5,
+  "average_gain_at_most_points_below_always": 0.25,
+  "text": "For circuits 14 days old on ibm_fez, the rule must (a) hurt at most half as often as always recompiling and (b) have an average gain no more than 0.25 points below it."
+ },
+ "limits": [
+  "ibm_fez was already used for v1's final test and in earlier project tests, so it is not a fully unseen chip.",
+  "The strongest test will be data published after this lock."
+ ]
+}
