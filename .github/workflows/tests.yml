@@ -27,3 +27,23 @@ jobs:
           python-version: "3.12"
       - run: uv sync --locked
       - run: uv run pytest
+
+  action:
+    # Runs the same command as action.yml, on a sample file, with the repo's data and no download.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - env:
+          GITHUB_ACTION_PATH: ${{ github.workspace }}
+          BUNDLE: examples/grover-5.shelf
+          FAIL_ON_RECOMPILE: "false"
+          SHELFLIFE_FETCH: "false"
+          SHELFLIFE_DAY: "214"
+        run: uv run --locked --no-dev --project "$GITHUB_ACTION_PATH" python -P -m shelflife.action
+      - run: python3 -c "import json; b = json.load(open('freshness.json')); assert b['schemaVersion'] == 1, b"
