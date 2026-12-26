@@ -32,13 +32,14 @@ You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 and the pinne
 git clone https://github.com/Premchand006/shelflife
 cd shelflife
 uv sync
-uv run shelflife demo         # follow 40 searches and their certificates, about 1 minute
+uv run shelflife demo         # see 19 saved certificates and how each one ended
 uv run shelflife dashboard    # open the dashboard
 ```
 
 | Command | What it does |
 | --- | --- |
-| `uv run shelflife run --circuit qft-5 --day 100` | Search for and certify one circuit |
+| `uv run shelflife run --chip ibm_kingston --circuit qft-5 --day 193 --seed 30013` | Search for and certify one circuit. Many searches find no gain and issue nothing |
+| `uv run shelflife demo --full` | Run the 40 demo searches again, a few minutes. Writes to `runs/` |
 | `uv run shelflife show <file>` | Explain a saved certificate |
 | `uv run shelflife reproduce` | Rebuild the published tables from saved data, about 5 minutes |
 | `uv run shelflife fetch` | Rebuild the daily data from the original 125 MB file, checked against a fixed hash |

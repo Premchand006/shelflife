@@ -15,6 +15,12 @@ uv run pytest
 
 The tests take about a minute. Calibration data is included.
 
+## Using AI tools
+
+AI help is welcome. You must run and test your change, understand it, and be able to explain it in review. Say in the pull request if an AI tool wrote a large part of it.
+
+Issues labelled "good first issue" are kept for people who are learning. Please do not send an agent to solve them.
+
 ## Good places to start
 
 - Issues labelled [good first issue](https://github.com/Premchand006/shelflife/labels/good%20first%20issue) or [help wanted](https://github.com/Premchand006/shelflife/labels/help%20wanted).

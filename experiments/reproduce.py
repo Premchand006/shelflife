@@ -10,13 +10,14 @@ import sys
 from shelflife.chip import ROOT
 
 EXP, RES = ROOT / "experiments", ROOT / "results"
+# demo.py writes its fresh copy to runs/; the others rebuild their table in place
 steps = [("phase2.json", ["phase2_false_claims.py"]), ("fault_calibration.json", ["calibrate_faults.py"]),
          ("llm_arm.json", ["llm_arm.py", "--offline", "6"]), ("final.json", ["report.py"]),
          ("demo.json", ["demo.py"])]
 failed = []
 for name, cmd in steps:
-    path = RES / name
-    before = json.loads(path.read_text(encoding="utf-8"))
+    before = json.loads((RES / name).read_text(encoding="utf-8"))
+    path = ROOT / "runs" / name if name == "demo.json" else RES / name
     print(f"Rebuilding {name} ...", flush=True)
     code = subprocess.call([sys.executable, str(EXP / cmd[0]), *cmd[1:]], stdout=subprocess.DEVNULL)
     same = code == 0 and json.loads(path.read_text(encoding="utf-8")) == before
