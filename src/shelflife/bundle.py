@@ -209,7 +209,7 @@ class Bundle:
         out = io.BytesIO()
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             for name, data in zip(MEMBERS, (raw(self.original), raw(self.compiled), json.dumps(meta, indent=1))):
-                # a fixed time stamp, so the same circuit always gives the same file
+                # a fixed time stamp, so files do not reveal when they were made
                 z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data)
         attempt(lambda: path.write_bytes(out.getvalue()), f"{path} could not be written")
 

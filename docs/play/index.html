@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep or recompile? A game about ageing quantum circuits</title>
+<meta name="description" content="Look at two weeks of real quantum chip data and decide: keep the old circuit, or recompile it? Ten rounds, free, no sign-up.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="game.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main>
+<nav aria-label="Main"><ul>
+<li><a href="../">Home</a></li>
+<li><a href="./" aria-current="page">Play</a></li>
+<li><a href="../scoreboard.html">Scoreboard</a></li>
+<li><a href="../#arena">Arena</a></li>
+</ul></nav>
+
+<section id="start">
+<h1 tabindex="-1">Keep or recompile?</h1>
+<p>A quantum program is fitted to certain parts of a chip, and those parts get better or worse every day. Each round shows how an old fit and a new fit would have done over the last 14 days, and you decide which one will do better tomorrow.</p>
+<p class="actions">
+<button type="button" id="daily" disabled>Play today's puzzle</button>
+<button type="button" id="random" class="second" disabled>Play a random game</button>
+</p>
+<p id="status" role="status" class="note">Loading the cases…</p>
+<noscript><p>The game needs JavaScript. The <a href="../">project page</a> works without it.</p></noscript>
+<p class="note">A game has 10 rounds. Today's puzzle is the same for everyone and changes at midnight UTC.</p>
+<p class="note">Cases are replayed from real IBM calibration data. Nothing here ran on a quantum computer. The cases were chosen to have a clear answer, so scores are not real-world rates. The rule was also designed on these two chips.</p>
+</section>
+
+<section id="round" hidden>
+<p class="note" id="progress"></p>
+<h1 tabindex="-1" id="question">Keep or recompile?</h1>
+<p id="facts"></p>
+<figure>
+<ul class="legend">
+<li><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><path class="old" d="M0 7H34"/><rect class="old-mark" x="12.5" y="2.5" width="9" height="9"/></svg> Old circuit</li>
+<li><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><path class="new" d="M0 7H34"/><circle class="new-mark" cx="17" cy="7" r="5"/></svg> New circuit</li>
+</ul>
+<div id="chart"></div>
+<figcaption>Chance of a run with no errors on each day, estimated from that day's published error rates.</figcaption>
+</figure>
+<p class="actions" id="choices">
+<button type="button" id="keep">Keep</button>
+<button type="button" id="recompile">Recompile</button>
+</p>
+<div id="answer" hidden>
+<h2 tabindex="-1" id="verdict"></h2>
+<div id="truth"></div>
+<p id="why"></p>
+<p id="rule"></p>
+<p class="actions"><button type="button" id="next">Next round</button></p>
+</div>
+</section>
+
+<section id="end" hidden>
+<h1 tabindex="-1" id="total"></h1>
+<table>
+<caption>Right calls in this game</caption>
+<tbody id="scores"></tbody>
+</table>
+<p id="marks"></p>
+<p class="actions">
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="again" class="second">Play a random game</button>
+</p>
+<p id="copied" role="status" class="note"></p>
+<p>Think you can write a better rule? <a href="../#arena">Enter it in the Arena</a>.</p>
+<p class="note">These cases were chosen to have a clear answer, half helped and half hurt, so scores are not real-world rates. The <a href="../">project page</a> has the measured results.</p>
+</section>
+</main>
+<footer><p>Chip history: Qiskit Calibration Drift, CC BY 4.0, condensed to daily values. Independent project, not affiliated with IBM or Anthropic.</p></footer>
+</body>
+</html>
