@@ -13,7 +13,7 @@ uv sync
 uv run pytest
 ```
 
-The tests take about a minute. Calibration data is included.
+The tests take a few minutes. Calibration data is included.
 
 ## Using AI tools
 
@@ -25,6 +25,7 @@ Issues labelled "good first issue" are kept for people who are learning. Please 
 
 - Issues labelled [good first issue](https://github.com/Premchand006/shelflife/labels/good%20first%20issue) or [help wanted](https://github.com/Premchand006/shelflife/labels/help%20wanted).
 - **Review the statistics.** The argument in [docs/statistics.md](docs/statistics.md) has had no expert review. Finding a mistake is as useful as adding a feature.
+- **Enter the Arena.** Write one small function. [arena/README.md](arena/README.md) has five steps.
 - **Add a benchmark circuit.** [Issue 4](https://github.com/Premchand006/shelflife/issues/4) explains how to do it without changing the published experiments.
 - **Improve the noise model** in `src/shelflife/noise.py` and `src/shelflife/world.py`.
 
@@ -32,11 +33,17 @@ Issues labelled "good first issue" are kept for people who are learning. Please 
 
 1. **Nothing the agent uses may read the future or the hidden truth.** Only `evaluate.py` sees the true gain.
 2. **Only plain code approves a claim.** Language model text must never affect a verdict.
-3. **`ibm_fez` was the final test chip.** Do not tune on it. Use `ibm_marrakesh` and `ibm_kingston`.
+3. **`ibm_fez` is the locked test chip.** Do not tune on it. Use `ibm_marrakesh` and `ibm_kingston`.
 4. **Do not edit published results by hand.** `uv run shelflife reproduce` rebuilds them in about 5 minutes. If your change moves a number, say so in the pull request.
-5. **Leave the `rules-locked` tags alone.** They record what was fixed before the final run.
+5. **Leave the tags `rules-locked`, `rules-locked-2` and `decide-locked` alone**, and the files that `decide-locked` protects: `decide.py`, `decide_test.py` and `decide_locked.json`. They record what was fixed before each final run.
 
-The project page is generated. Change `experiments/build_site.py`, then run `uv run python experiments/build_site.py`.
+The pages and every measured number in the README are generated. Change the script, then run it:
+
+```
+uv run python experiments/build_text.py         # numbers in README.md, docs/preprint.md and docs/launch.md
+uv run python experiments/build_site.py         # docs/index.html
+uv run python experiments/build_scoreboard.py   # docs/scoreboard.html
+```
 
 ## Pull requests
 

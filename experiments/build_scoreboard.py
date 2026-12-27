@@ -123,5 +123,7 @@ html = head(title, desc, SITE + "scoreboard.html", css=CSS + css) + f"""<body>
 </body>
 </html>
 """
-(ROOT / "docs" / "scoreboard.html").write_text(html, encoding="utf-8", newline="\n")
-print("scoreboard page KB", len(html) // 1024)
+
+if __name__ == "__main__":
+    (ROOT / "docs" / "scoreboard.html").write_text(html, encoding="utf-8", newline="\n")
+    print("scoreboard page KB", len(html) // 1024)

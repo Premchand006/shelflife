@@ -1,7 +1,7 @@
 [project]
 name = "shelflife"
-version = "0.1.0"
-description = "Finds chip-specific quantum circuits, tries to disprove its own gains, and certifies survivors with an expiry date."
+version = "0.2.0"
+description = "Says whether to keep a compiled quantum circuit or recompile it today, from two weeks of IBM calibration data."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
