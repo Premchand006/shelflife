@@ -12,7 +12,7 @@ One question: keep a compiled circuit, or recompile it today?
 - `shelflife demo` now shows saved results at once. `demo --full` runs the searches again and writes to `runs/`.
 - Warnings from the proof tool are hidden. `--verbose` shows them.
 - The README's example command for version 1 now names the seed that issues certificates.
-- Version 1's commands and published results have not changed.
+- Version 1's published results have not changed.
 
 ## 0.1.0 (25 December 2026)
 

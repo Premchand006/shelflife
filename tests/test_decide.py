@@ -7,7 +7,7 @@ import pytest
 from qiskit import QuantumCircuit
 
 import decide_test as study
-from shelflife.chip import DAILY, ROOT, ChipHistory
+from shelflife.chip import DAILY, ChipHistory
 from shelflife.circuits import Version, compile_version, target_for
 from shelflife.decide import MARGIN, WINDOW, decide, rates, score
 

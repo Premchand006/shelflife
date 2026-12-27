@@ -94,10 +94,11 @@ def tuning():
     worst = 0
     for name, want in PLAN.items():
         got = [v["value"] for v in t["policies"][name].values()]
-        need(abs(got[0] - want[0]) <= 0.51, f"{name} recompiles {got[0]}%, and the plan's rounded figure is {want[0]}%")
+        need(round(got[0]) == want[0], f"{name} recompiles {got[0]}%, and the plan says {want[0]}%")  # whole percent there
         worst = max(worst, *(abs(a - b) for a, b in zip(got[1:], want[1:])))
     need(worst <= 0.2, f"largest difference {worst:.2f}")
-    return f"960 decisions, largest difference {worst:.2f}"
+    return (f"960 decisions, largest difference {worst:.2f} in helped, hurt and average gain. "
+            "Recompile shares match in whole percent, as the plan gives them")
 
 
 def lock():

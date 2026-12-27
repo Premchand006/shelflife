@@ -35,6 +35,7 @@ jobs:
       - name: Get the container image
         run: docker pull -q "$(python3 -c 'import sys; sys.path.insert(0, "arena"); import score; print(score.IMAGE)')"
       - name: Score without a network
+        shell: bash # turns on pipefail, so a crash in score.py is not hidden by tee
         env:
           PLAYER: ${{ steps.entry.outputs.player }}
         run: |

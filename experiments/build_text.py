@@ -6,7 +6,6 @@ The README and the launch notes have blocks between `<!-- generated: name -->` a
 import json
 import re
 
-from page import REPO, SITE
 from shelflife.chip import ROOT
 
 read = lambda n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8"))
