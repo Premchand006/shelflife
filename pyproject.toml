@@ -1,7 +1,7 @@
 [project]
 name = "shelflife"
-version = "0.1.0"
-description = "Finds chip-specific quantum circuits, tries to disprove its own gains, and certifies survivors with an expiry date."
+version = "0.2.0"
+description = "Says whether to keep a compiled quantum circuit or recompile it today, from two weeks of IBM calibration data."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -42,7 +42,14 @@ Changelog = "https://github.com/Premchand006/shelflife/blob/main/CHANGELOG.md"
 shelflife = "shelflife.cli:main"
 
 [dependency-groups]
-dev = ["pytest==9.2.0"]
+dev = ["pytest==9.2.0", "pyyaml==6.0.5"]
+# only for experiments/scoreboard.py
+bench = ["mapomatic==0.14.0", "pytket==2.18.6", "pytket-qiskit==0.79.0"]
+
+[tool.uv.extra-build-dependencies]
+# bench only: these need pkg_resources to build but do not say so
+ibm-platform-services = ["setuptools<81"]
+ibm-cloud-sdk-core = ["setuptools<81"]
 
 [build-system]
 requires = ["hatchling"]
@@ -51,6 +58,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/shelflife"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"results/demo.json" = "shelflife/saved/demo.json"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = ["ignore:Treating CircuitInstruction as an iterable:DeprecationWarning"]  # inside mapomatic

@@ -1,0 +1,52 @@
+name: Arena
+
+on:
+  # pull_request, so a fork's code gets no secrets and a read-only token
+  pull_request:
+    paths: ["arena/players/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arena-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The scoring code comes from the base branch. Only the player file comes from the pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Take the one player file
+        id: entry
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags origin "+refs/pull/${PR}/head:refs/arena/entry"
+          player=""
+          # the base branch has no Arena before the pull request that adds it
+          if [ -f arena/accept_entry.py ]; then
+            player="$(python3 arena/accept_entry.py "$BASE" refs/arena/entry)"
+          fi
+          if [ -z "$player" ]; then
+            echo "Not scored: this is not a one-player entry. An entry changes only arena/players/<name>.py." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "player=${player}" >> "$GITHUB_OUTPUT"
+      - name: Get the container image
+        if: steps.entry.outputs.player != ''
+        run: docker pull -q "$(python3 -c 'import sys; sys.path.insert(0, "arena"); import score; print(score.IMAGE)')"
+      - name: Score without a network
+        if: steps.entry.outputs.player != ''
+        shell: bash # turns on pipefail, so a crash in score.py is not hidden by tee
+        env:
+          PLAYER: ${{ steps.entry.outputs.player }}
+        run: |
+          python3 arena/score.py --container "$PLAYER" | tee result.md
+          cat result.md >> "$GITHUB_STEP_SUMMARY"

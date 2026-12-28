@@ -1,0 +1,37 @@
+name: ShelfLife, keep or recompile
+description: Tells you whether to keep a compiled quantum circuit or recompile it, from IBM calibration data.
+author: Prem Chand
+branding:
+  icon: refresh-cw
+  color: blue
+
+inputs:
+  bundle:
+    description: Path to a .shelf file made by `shelflife save`
+    required: true
+  fail-on-recompile:
+    description: Set to true to fail the job when the answer is RECOMPILE
+    default: "false"
+
+outputs:
+  verdict:
+    description: KEEP, RECOMPILE or NOT SURE
+    value: ${{ steps.check.outputs.verdict }}
+  reason:
+    description: One sentence that explains the verdict
+    value: ${{ steps.check.outputs.reason }}
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        python-version: "3.12"
+    - id: check
+      shell: bash
+      # Inputs reach the program as environment variables, never as part of this command.
+      env:
+        BUNDLE: ${{ inputs.bundle }}
+        FAIL_ON_RECOMPILE: ${{ inputs.fail-on-recompile }}
+        SHELFLIFE_DATA: ${{ runner.temp }}/shelflife-data
+      run: uv run --locked --no-dev --project "$GITHUB_ACTION_PATH" python -P -m shelflife.action

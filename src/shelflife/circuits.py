@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import math
+import os
+import sys
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 
@@ -204,12 +207,40 @@ def used_qubits(c: QuantumCircuit) -> tuple[int, ...]:
                          if i.operation.name != "barrier" for q in i.qubits}))
 
 
-def check_same_job(task: str, compiled: QuantumCircuit, timeout: float = 30.0) -> tuple[bool, str]:
-    """Prove the compiled circuit equals the original. Anything short of proof fails."""
-    original, _ = benchmark(task)
+@contextmanager
+def _quiet_stderr():
+    """Hide text that QCEC's C++ code writes straight to stderr. SHELFLIFE_VERBOSE=1 shows it."""
+    if os.environ.get("SHELFLIFE_VERBOSE") == "1":
+        yield
+        return
+    if sys.stderr is not None:
+        sys.stderr.flush()
+    try:
+        saved = os.dup(2)
+    except OSError:  # started without a stderr, so there is nothing to hide
+        yield
+        return
+    sink = os.open(os.devnull, os.O_WRONLY)
+    os.dup2(sink, 2)
+    try:
+        yield
+    finally:
+        os.dup2(saved, 2)
+        os.close(saved)
+        os.close(sink)
+
+
+def prove(original: QuantumCircuit, compiled: QuantumCircuit, timeout: float = 30.0) -> tuple[bool, str]:
+    """Prove that two circuits do the same job. Anything short of proof fails."""
     try:
         # parallel=False: QCEC's threaded mode has aborted the whole process here
-        verdict = qcec.verify(original, compiled, timeout=timeout, parallel=False).equivalence
+        with _quiet_stderr():
+            verdict = qcec.verify(original, compiled, timeout=timeout, parallel=False).equivalence
     except Exception as exc:  # an unreadable circuit must never be approved
         return False, f"error: {type(exc).__name__}"
     return verdict in PROVEN, verdict.name
+
+
+def check_same_job(task: str, compiled: QuantumCircuit, timeout: float = 30.0) -> tuple[bool, str]:
+    """Prove the compiled circuit equals the original. Anything short of proof fails."""
+    return prove(benchmark(task)[0], compiled, timeout)

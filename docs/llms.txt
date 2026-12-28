@@ -1,0 +1,48 @@
+# ShelfLife
+
+> ShelfLife is a free, open-source Python tool that tells you whether to keep a compiled quantum circuit or recompile it today. It uses the last 14 days of published IBM calibration data. Everything is replayed from real IBM calibration data, and nothing ran on a quantum computer.
+
+By Prem Chand. Version 0.2.0, updated 28 December 2026. MIT licence.
+
+## Questions and answers
+
+### Should you always recompile a quantum circuit on the newest calibration data?
+
+Not always. On `ibm_fez`, with circuits 14 days old, recompiling only when ShelfLife said so hurt in 3.1% of 480 decisions. Always recompiling hurt in 16.5%. Always recompiling still had the higher average gain, 0.77 points against 0.53, so ShelfLife is for people who want to avoid harm.
+
+### When does ShelfLife say to recompile?
+
+ShelfLife says RECOMPILE when the new circuit's estimated success is more than 0.5 percentage points higher, judged on the median error rates of the last 14 days. It also says so when the chip reports a part of the old circuit as broken. A smaller gain is NOT SURE, and no gain is KEEP.
+
+### Why can recompiling make a quantum circuit worse?
+
+Error readings are noisy and drift from day to day. A compiler that trusts one day's reading can move a circuit to qubits that only looked good that day.
+
+### Which quantum chips does ShelfLife support?
+
+ShelfLife supports three IBM processors: `ibm_marrakesh`, `ibm_kingston` and `ibm_fez`. It reads OpenQASM 2, OpenQASM 3 and Qiskit's QPY files, and needs no IBM account.
+
+### Was ShelfLife tested on a quantum computer?
+
+No. Every result is replayed from real IBM calibration data, from 1 February to 14 December 2026, and success is simulated from the published error rates.
+
+## Read before quoting the results
+
+The rule and its pass mark were fixed first, then tested once. The test passed. It was close. The rule had to hurt at most half as often as always recompiling, and gain on average no more than 0.25 points less. It gained 0.24 points less: 0.53 against 0.77.
+
+- **The rule avoids harm. It does not raise the average gain.** Its average on `ibm_fez` differs from always recompiling by -0.24 points (95% range -0.76 to +0.22). If recompiling is free and only the average matters to you, always recompile.
+- **It skips useful recompiles**: 58% of them on `ibm_fez` and 53% on the two tuning chips.
+- **The pass depends on age.** The pass mark covers circuits 14 days old. At 28 days the average gain was 0.27 points below always recompiling, which would have missed the same mark.
+- **`ibm_fez` was not fully unseen.** It was used for v1's final test and in earlier project tests. The strongest test will be data published after the lock.
+- **Nothing here ran on a quantum computer.** Success is simulated from published error rates, which leave out effects such as crosstalk. A 2026 hardware study found that differences in calibration scores matched the sign of the measured benefit in only 9 of 18 comparisons ([Vishwakarma](https://doi.org/10.1088/2058-9565/aeb8eb)). It did not test this rule.
+- **The circuits are small**: 12 benchmarks with 3 to 8 qubits, compiled with Qiskit level 3 and one seed.
+
+## Pages
+
+- [Project page](https://premchand006.github.io/shelflife/): the result, its limits and a quick start
+- [Compiler scoreboard](https://premchand006.github.io/shelflife/scoreboard.html): five ways to compile the same circuits, scored as the chip changes
+- [Game](https://premchand006.github.io/shelflife/play/): ten real cases, keep or recompile
+- [Source code and README](https://github.com/Premchand006/shelflife)
+- [Paper draft](https://github.com/Premchand006/shelflife/blob/main/docs/preprint.md): method, results and related work
+- [Glossary](https://github.com/Premchand006/shelflife/blob/main/docs/glossary.md): the terms in plain words
+- [Locked test results](https://github.com/Premchand006/shelflife/blob/main/results/decide_final.json): every decision, as JSON

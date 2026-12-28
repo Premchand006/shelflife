@@ -10,3 +10,5 @@ runs/
 *.duckdb
 *.duckdb.wal
 .streamlit/secrets.toml
+# newest chip history, from `shelflife fetch --latest`
+data/live/

@@ -1,9 +1,10 @@
 """Follow every certificate from a fixed set of searches for 27 days.
 
 Nothing is hand-picked: all certificates issued by these searches appear on the dashboard.
+The output goes to runs/demo.json. The published copy, results/demo.json, is never overwritten.
 """
 import json
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from common import grid, history
 from shelflife import MAX_WORKERS
@@ -42,10 +43,20 @@ def one(s):
 
 if __name__ == "__main__":
     jobs = [s for s in grid(TUNING_CHIPS, 21, seed0=30000) if s.day <= 316 - 6 - FOLLOW - 3]
+    print(f"Running {len(jobs)} searches. This takes a few minutes.", flush=True)
+    parts = {}
     with ProcessPoolExecutor(MAX_WORKERS) as ex:
-        certs = [c for part in ex.map(one, jobs) for c in part]
-    (ROOT / "results" / "demo.json").write_text(json.dumps(certs, indent=1))
-    print(f"{len(jobs)} searches issued {len(certs)} certificates:")
-    for status in ("active", "expired", "cancelled"):
-        print(f"  {status}: {sum(c['status'] == status for c in certs)}")
-    print("Open them with: uv run shelflife dashboard")
+        waiting = {ex.submit(one, s): i for i, s in enumerate(jobs)}
+        for done in as_completed(waiting):
+            i = waiting[done]
+            parts[i] = done.result()
+            print(f"  {len(parts)}/{len(jobs)}  {jobs[i].task} on {jobs[i].chip}, day {jobs[i].day}: "
+                  f"{len(parts[i])} certificates", flush=True)
+    certs = [c for i in sorted(parts) for c in parts[i]]
+    out = ROOT / "runs" / "demo.json"
+    out.parent.mkdir(exist_ok=True)
+    text = json.dumps(certs, indent=1)
+    out.write_text(text, encoding="utf-8")
+    print(f"{len(jobs)} searches issued {len(certs)} certificates. Saved to runs/demo.json.")
+    same = json.loads((ROOT / "results" / "demo.json").read_text(encoding="utf-8")) == json.loads(text)
+    print("They match the published copy." if same else "They differ from the published copy in results/demo.json.")
