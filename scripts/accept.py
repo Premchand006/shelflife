@@ -39,10 +39,10 @@ def need(ok, why):
 
 
 def tests():
-    """Every test file, in 4 groups at the same time. The files do not depend on each other."""
+    """Every test file, in 6 groups at the same time. The files do not depend on each other."""
     files = sorted((ROOT / "tests").glob("test_*.py"))
-    with ThreadPoolExecutor(4) as pool:
-        runs = list(pool.map(lambda k: run(sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *files[k::4]), range(4)))
+    with ThreadPoolExecutor(6) as pool:
+        runs = list(pool.map(lambda k: run(sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *files[k::6]), range(6)))
     ends = [(r.stdout.strip() or r.stderr[-300:] or "no output").splitlines()[-1] for r in runs]
     need(all(r.returncode == 0 for r in runs), " | ".join(ends))
     return f"{sum(int(re.search(r'([0-9]+) passed', e)[1]) for e in ends)} passed in {len(files)} files ({' | '.join(ends)})"

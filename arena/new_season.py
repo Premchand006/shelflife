@@ -5,7 +5,8 @@
 
 Each decision compares a circuit compiled that day with one compiled 14 days earlier. The answer
 is the difference in simulated success on the next day's published rates. Dates are refused until
-that next day is complete. `ibm_fez` is not offered: it is kept for locked tests.
+that next day is complete, and a decision is left out if its next day brought no new gate or readout
+data, because the player would already hold the answer. `ibm_fez` is not offered: it is kept for locked tests.
 """
 import argparse
 import json
@@ -47,7 +48,7 @@ def counts(c):
 
 
 def cases_for(job):
-    chip, path, last, task, days = job
+    chip, path, last, task, days, ranked = job
     h, made, out = chips.ChipHistory(chip, path=path, last_day=last), {}, []
 
     def compiled(d):
@@ -58,6 +59,8 @@ def cases_for(job):
                 made[d] = None
         return made[d]
     for d in days:
+        if ranked and not h.published[d + 1]:
+            continue  # nothing new was published, so the answer is already in the history
         old, new = compiled(d - AGE), compiled(d)
         if old is None or new is None:
             continue
@@ -69,9 +72,11 @@ def cases_for(job):
 
 def build(name, chip_list, path, last, days, ranked=True):
     """`last` maps each chip to its last day of data. Cases are in date order, which players rely on."""
-    jobs = [(c, path, last[c], t, days) for c in chip_list for t in QBENCH_MIX]
+    jobs = [(c, path, last[c], t, days, ranked) for c in chip_list for t in QBENCH_MIX]
     with ProcessPoolExecutor(MAX_WORKERS) as ex:
         cases = [x for part in ex.map(cases_for, jobs) for x in part]
+    if missing := set(chip_list) - {x["chip"] for x in cases}:
+        raise SystemExit(f"No day in this range can be scored for {', '.join(sorted(missing))}.")
     cases.sort(key=lambda x: x["day"])
     log, first = {}, min(days) - WINDOW + 1
     for c in chip_list:

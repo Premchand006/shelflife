@@ -150,6 +150,7 @@ class ChipHistory:
         if chip == SEALED_CHIP and not unseal:
             raise SealedChipError(f"{chip} is reserved for the final run")
         self.chip = chip
+        self.newest_anywhere = last_day  # newest day of any chip in the same file; `fetch` sets it for live data
         con = duckdb.connect()
         df = con.sql(
             "SELECT family, a, b, day, ok_value, failed FROM read_parquet(?) WHERE backend = ?",

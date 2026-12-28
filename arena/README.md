@@ -100,4 +100,4 @@ Change no other file.
   uv run python arena/new_season.py --from 2027-04-01 --to 2027-04-30 --name season_1
   python arena/score.py --season season_1
   ```
-  It refuses dates that are not fully published. If a chip has stopped publishing, choose the other with `--chip`.
+  It refuses dates that are not fully published, and leaves out decisions whose next day brought no new data. If a chip has stopped publishing, choose the other with `--chip`.

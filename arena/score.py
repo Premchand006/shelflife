@@ -161,8 +161,8 @@ def report(season, table):
              "| Place | Player | Average gain, points | Helped | Hurt | Recompiles | Problem |",
              "| --- | --- | --- | --- | --- | --- | --- |"]
     for k, r in enumerate(table, 1):
-        # a player writes its own error text, so nothing in it may act as Markdown
-        problem = re.sub(r"[^\w .,:;()'%/-]", "?", r["problem"]) + ". Scored as always keep" if r["problem"] else ""
+        # a player writes its own error text, so it goes in a code span, where no link or Markdown works
+        problem = f"""`{re.sub(r"[^\w .,:;()'%/-]", "?", r["problem"])}`. Scored as always keep""" if r["problem"] else ""
         lines.append(f"| {k} | {r['player']} | {r['average_gain']:+.2f} | {r['helped']:.1f}% | {r['hurt']:.1f}% | "
                      f"{r['recompiles']:.1f}% | {problem} |")
     return "\n".join(lines)

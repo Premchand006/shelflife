@@ -41,6 +41,10 @@ def save(a):
     except (bundle.InputError, fetch.DataError) as exc:
         bad_input(f"{exc}.")
     print(f"Compiled for {a.chip} on {bundle.day_date(day)} (day {day}) and proven to do the same job.")
+    if a.day is None and a.date is None:
+        age, fact, advice = bundle.age_advice(h)
+        if age > bundle.OLD:
+            print(f"Warning: {fact}. {advice}, or this circuit may not fit today's chip.")
     print(f"Saved to {a.out}. Next: shelflife check {a.out}")
 
 

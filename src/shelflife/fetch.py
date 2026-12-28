@@ -76,11 +76,21 @@ def build_live(raws: list[Path], revision: str) -> Path:
             raise DataError(f"the dataset has changed: it no longer has {', '.join(sorted(missing))}")
     con.close()
     part = prepare(raws, LIVE.with_suffix(".part"))
-    if not newest_day(part, CHIPS[0]):
-        raise DataError(f"the dataset has changed: it has no data for {CHIPS[0]}")
+    gone = [c for c in CHIPS if not newest_day(part, c)]
+    if len(gone) == len(CHIPS):
+        raise DataError("the dataset has changed: it has no data for any chip that this version knows")
+    if kept := [c for c in gone if LIVE.exists() and newest_day(LIVE, c)]:
+        # a chip that left the dataset must not stop the others, nor lose the history we have
+        both = LIVE.with_name("merged.part")
+        con = duckdb.connect()
+        con.read_parquet(str(part)).union(con.read_parquet(str(LIVE)).filter(
+            "backend IN (" + ", ".join(f"'{c}'" for c in kept) + ")")).write_parquet(str(both), compression="zstd")
+        con.close()
+        both.replace(part)
+        print(f"The newest version has no data for {', '.join(kept)}, so the older copy was kept for it.", flush=True)
     part.replace(LIVE)
     LIVE.with_name("source.json").write_text(json.dumps(dict(
-        dataset=DATASET, revision=revision, licence="CC BY 4.0",
+        dataset=DATASET, revision=revision, kept_from_an_older_copy=kept, licence="CC BY 4.0",
         fetched=datetime.now(UTC).isoformat(timespec="seconds")), indent=1), encoding="utf-8")
     return LIVE
 
@@ -97,7 +107,7 @@ def fetch_latest() -> Path:
     except (duckdb.Error, HTTPException) as exc:
         raise DataError(f"the download could not be used ({type(exc).__name__})") from None
     finally:
-        for p in (*raws, LIVE.with_suffix(".part")):
+        for p in (*raws, LIVE.with_suffix(".part"), LIVE.with_name("merged.part")):
             p.unlink(missing_ok=True)
 
 
@@ -125,4 +135,8 @@ def newest_history(chip: str) -> ChipHistory:
         raise DataError(f"there is no chip history in {DAILY.parents[1]}. Run: shelflife fetch --latest")
     if last is None or last < FIRST_DAY:
         raise DataError(f"the data has no history for {chip}")
-    return ChipHistory(chip, unseal=True, path=path, last_day=last)
+    h = ChipHistory(chip, unseal=True, path=path, last_day=last)
+    if path == LIVE:
+        others = [d for c in CHIPS if (d := newest_day(path, c))]
+        h.newest_anywhere = min(max(others), datetime.now(UTC).date())
+    return h

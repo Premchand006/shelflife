@@ -130,6 +130,10 @@ def decide(history, old, new):
     "import subprocess, sys; subprocess.run([sys.executable, '-c', '1'])",
     "import os; os.system('echo hi')",
     "open('note.txt', 'w')",
+    "import os; os.truncate('player.py', 0)",
+    "import os; os.mkdir('new')",
+    "import os; os.chmod('player.py', 0o600)",
+    "import os; os.kill(os.getpid(), 9)",
     "import numpy",
     "import shelflife",
 ])
@@ -210,6 +214,9 @@ def test_a_season_can_be_built(monkeypatch):
     monkeypatch.setattr(new_season, "QBENCH_MIX", ("ghz-3", "bv-4"))
     s = new_season.build("t", ["ibm_kingston"], DAILY, {"ibm_kingston": LAST_DAY}, range(200, 203))
     assert len(s["cases"]) == 6 and s["ranked"]
+    # kingston published nothing on days 287 to 290, so days 286 to 289 would give their answers away
+    s = new_season.build("t", ["ibm_kingston"], DAILY, {"ibm_kingston": LAST_DAY}, range(285, 291))
+    assert {c["day"] for c in s["cases"]} == {285, 290}
     table = score.run(s, [PLAYERS / "history_rule.py", PLAYERS / "always.py"])
     assert all(r["problem"] is None for r in table)
 
@@ -232,3 +239,11 @@ def test_docker_trouble_is_not_blamed_on_players(monkeypatch):
     monkeypatch.setattr(score.subprocess, "run", missing)
     with pytest.raises(SystemExit, match="not installed"):
         score.check_docker()
+
+
+def test_error_text_cannot_make_a_link(practice, tmp_path):
+    path = tmp_path / "me.py"
+    path.write_text("raise ValueError('`see` [x](https://evil.example/login) | **now**')")
+    row = next(x for x in score.report(practice, score.run(practice, [path])).splitlines() if "| me |" in x)
+    shown = row.split(" | ")[-1]
+    assert shown.count("`") == 2 and shown.startswith("`") and "https" in shown.split("`")[1] and row.count("|") == 8

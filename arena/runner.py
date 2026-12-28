@@ -14,14 +14,14 @@ import types
 
 def guard(allowed):
     """Refuse files outside Python itself, network use and new processes."""
-    blocked = ("socket.", "subprocess.", "os.system", "os.exec", "os.posix_spawn", "os.spawn", "os.fork",
-               "os.startfile", "ctypes.", "os.remove", "os.rename", "os.rmdir", "shutil.", "winreg.")
+    blocked = ("socket.", "subprocess.", "os.", "ctypes.", "shutil.", "winreg.", "_winapi.", "signal.", "pty.")
+    harmless = ("os.listdir", "os.scandir", "os.walk", "os.fwalk")  # names only; importing needs them
     roots = tuple(os.path.realpath(p) + os.sep for p in {sys.base_prefix, sys.prefix, *allowed})
     writing = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
     real, busy = os.path.realpath, []
 
     def hook(event, args):
-        if event.startswith(blocked):
+        if event.startswith(blocked) and event not in harmless:
             raise PermissionError(f"players may not use {event}")
         if event == "open" and not busy:
             path, _, flags = args

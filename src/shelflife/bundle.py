@@ -167,6 +167,15 @@ def compile_for(qc: QuantumCircuit, h: ChipHistory, day: int) -> QuantumCircuit:
     return out
 
 
+def age_advice(h: ChipHistory, today: date | None = None) -> tuple[int, str, str]:
+    """Days since this chip's newest data, that fact in words, and what the user can do about it."""
+    newest = day_date(h.n_days - 1)
+    age = ((today or datetime.now(UTC).date()) - newest).days
+    if (h.newest_anywhere - newest).days > OLD:  # the download is newer, so the chip itself went silent
+        return age, f"{h.chip} has published nothing since {newest}, {age} days ago", "Choose another chip"
+    return age, f"The newest data here is {age} days old", "Run `shelflife fetch --latest`"
+
+
 def broken_part(c: QuantumCircuit, h: ChipHistory, day: int) -> str | None:
     """The first qubit or link this circuit uses that has no working value on `day`."""
     links = {tuple(e): k for k, e in enumerate(h.edges.tolist())}
@@ -298,14 +307,14 @@ def check(b: Bundle, h: ChipHistory, day: int | None = None, today: date | None 
         return answer, new
 
     if not chosen:
-        age = ((today or datetime.now(UTC).date()) - day_date(newest)).days
+        age, fact, advice = age_advice(h, today)
         if age > OLD:
-            answer.warning = f"The newest data here is {age} days old. Run `shelflife fetch --latest`."
+            answer.warning = f"{fact}. {advice}."
         if age > TOO_OLD:
             answer.warning = None  # the reason already says it
             answer.no_new_version = "the data is too old"
-            found = finish("NOT SURE", f"The newest data here is {age} days old, too old to judge today's chip.")
-            answer.next_step = "Run `shelflife fetch --latest` and check again, or choose a past day with --day or --date."
+            found = finish("NOT SURE", f"{fact}, too old to judge today's chip.")
+            answer.next_step = f"{advice}, or judge a past day with --day or --date."
             return found
 
     broken = broken_part(b.compiled, h, day)

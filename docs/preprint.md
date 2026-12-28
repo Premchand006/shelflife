@@ -18,7 +18,7 @@ Calibration-aware compilers choose qubits using the latest reported error rates.
 
 **The rule.** The score of a circuit is the product of one minus the error rate over its gates and readouts, using the median rate of the last 14 days. A part that is missing on the day counts as broken. The rule answers RECOMPILE if the new score is higher by more than 0.005, KEEP if it is not higher, and NOT SURE in between. NOT SURE counts as keep.
 
-**Truth.** The true gain is the difference in simulated success on the rates published the next day, by exact density-matrix simulation. A recompile helped if it gained more than one point and hurt if it lost more than one.
+**Truth.** The true gain is the difference in simulated success on the rates published the next day, by exact density-matrix simulation. If a processor published nothing new that day, its last published values are used. A recompile helped if it gained more than one point and hurt if it lost more than one.
 
 **Policies.** We compare always, never, today's data only, random choice at the rule's own rate, the rule, and a perfect choice that knows the next day.
 

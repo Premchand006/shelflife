@@ -369,3 +369,35 @@ def test_proof_works_without_stderr(monkeypatch):
     monkeypatch.setattr("shelflife.circuits.os.dup", closed)
     qc = benchmark("bv-6")[0]
     assert prove(qc, qc.copy())[0]
+
+
+def test_a_chip_that_leaves_the_dataset_keeps_its_history(tmp_path, monkeypatch):
+    raw, small = raw_file(tmp_path / "raw.parquet"), tmp_path / "small.parquet"
+    fetch.LIVE.parent.mkdir(parents=True)
+    fetch.build_live([raw], "one")
+    con = duckdb.connect()
+    con.read_parquet(str(raw)).filter("backend = 'ibm_marrakesh'").write_parquet(str(small))
+    fetch.build_live([small], "two")
+    assert fetch.newest_history("ibm_kingston").n_days == fetch.newest_history("ibm_marrakesh").n_days == 21
+    source = json.loads(fetch.LIVE.with_name("source.json").read_text(encoding="utf-8"))
+    assert source["kept_from_an_older_copy"] == ["ibm_kingston"]
+    con.read_parquet(str(raw)).filter("backend = 'other'").write_parquet(str(small))
+    con.close()
+    with pytest.raises(fetch.DataError, match="any chip"):
+        fetch.build_live([small], "three")
+
+
+def test_a_silent_chip_gets_useful_advice(saved, hist):
+    silent, newest = copy.copy(hist), bundle.day_date(hist.n_days - 1)
+    silent.newest_anywhere = newest + timedelta(days=13)
+    a = bundle.check(bundle.read_bundle(saved), silent, None, today=newest + timedelta(days=13))[0]
+    assert a.answer == "NOT SURE" and "published nothing since 2026-12-14" in a.reason
+    assert "fetch" not in a.next_step and "another chip" in a.next_step
+
+
+def test_save_warns_about_old_data(tmp_path, capsys):
+    source = ROOT / "examples" / "grover-5.qasm"
+    assert run("save", source, "--chip", "ibm_kingston", "--day", 200, "-o", tmp_path / "a.shelf") == 0
+    assert "Warning" not in capsys.readouterr().out
+    assert run("save", source, "--chip", "ibm_kingston", "-o", tmp_path / "b.shelf") == 0
+    assert "Warning: The newest data here is" in capsys.readouterr().out
