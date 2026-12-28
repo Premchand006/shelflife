@@ -39,7 +39,8 @@ jobs:
         with:
           bundle: my_circuit.shelf
           fail-on-recompile: "false"
-      - env:
+      - if: ${{ !cancelled() && steps.shelf.outputs.verdict != '' }}
+        env:
           VERDICT: ${{ steps.shelf.outputs.verdict }}
           REASON: ${{ steps.shelf.outputs.reason }}
         run: echo "$VERDICT - $REASON"
@@ -64,7 +65,8 @@ Pass outputs through `env`, as above. Do not paste `${{ }}` into a `run` line.
 The action also writes `freshness.json` in the job's working folder. To show it as a badge, let the job commit that file. Change `contents: read` to `contents: write` and add this step at the end:
 
 ```yaml
-      - run: |
+      - if: ${{ !cancelled() && hashFiles('freshness.json') != '' }} # also when fail-on-recompile stops the job
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add freshness.json

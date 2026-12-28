@@ -188,7 +188,7 @@ def test_accepting_an_entry_from_a_real_branch(tmp_path):
     git("checkout", "-q", "entry"); (tmp_path / "arena" / "score.py").write_text("mine")
     git("commit", "-qam", "cheat"); git("checkout", "-q", base)
     r = run("entry")
-    assert r.returncode == 1 and "changes 2 files" in r.stderr and not (tmp_path / "arena/players/me.py").exists()
+    assert r.returncode == 0 and not r.stdout and "2 files" in r.stderr and not (tmp_path / "arena/players/me.py").exists()
 
 
 def test_seasons_need_complete_data():
@@ -212,3 +212,23 @@ def test_a_season_can_be_built(monkeypatch):
     assert len(s["cases"]) == 6 and s["ranked"]
     table = score.run(s, [PLAYERS / "history_rule.py", PLAYERS / "always.py"])
     assert all(r["problem"] is None for r in table)
+
+
+def test_a_dataclass_player_works(practice, tmp_path):
+    path = tmp_path / "me.py"
+    path.write_text("from __future__ import annotations\nfrom dataclasses import dataclass\n@dataclass\nclass A:\n"
+                    "    x: int = 1\ndef decide(history, old, new):\n    return A().x == 1\n")
+    questions = [score.question(practice, c) for c in practice["cases"][:3]]
+    assert score.play(path, questions) == ([True] * 3, None)
+
+
+def test_docker_trouble_is_not_blamed_on_players(monkeypatch):
+    monkeypatch.setattr(score.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 1))
+    with pytest.raises(SystemExit, match="docker pull python"):
+        score.check_docker()
+
+    def missing(*a, **k):
+        raise FileNotFoundError
+    monkeypatch.setattr(score.subprocess, "run", missing)
+    with pytest.raises(SystemExit, match="not installed"):
+        score.check_docker()

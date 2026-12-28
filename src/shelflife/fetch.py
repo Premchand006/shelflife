@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import urllib.request
 from datetime import UTC, date, datetime
+from http.client import HTTPException
 from pathlib import Path
 
 import duckdb
@@ -51,13 +52,16 @@ def fetch_pinned() -> Path:
 
 
 def newest_revision() -> tuple[str, list[str]]:
-    with urllib.request.urlopen(f"{HUB}/api/datasets/{DATASET}", timeout=60) as r:
-        info = json.load(r)
-    files = sorted(s["rfilename"] for s in info["siblings"]
-                   if s["rfilename"].startswith("data/") and s["rfilename"].endswith(".parquet"))
+    try:
+        with urllib.request.urlopen(f"{HUB}/api/datasets/{DATASET}", timeout=60) as r:
+            info = json.load(r)
+        revision, names = info["sha"], [s["rfilename"] for s in info["siblings"]]
+    except (ValueError, KeyError, TypeError, HTTPException):
+        raise DataError("Hugging Face gave an answer that this version does not understand. Try again later") from None
+    files = sorted(n for n in names if n.startswith("data/") and n.endswith(".parquet"))
     if not files:
         raise DataError("the dataset no longer has any data files where this version expects them")
-    return info["sha"], files
+    return revision, files
 
 
 def build_live(raws: list[Path], revision: str) -> Path:
@@ -90,6 +94,8 @@ def fetch_latest() -> Path:
         for name, raw in zip(files, raws):
             download(f"{HUB}/datasets/{DATASET}/resolve/{revision}/{name}", raw)
         return build_live(raws, revision)
+    except (duckdb.Error, HTTPException) as exc:
+        raise DataError(f"the download could not be used ({type(exc).__name__})") from None
     finally:
         for p in (*raws, LIVE.with_suffix(".part")):
             p.unlink(missing_ok=True)

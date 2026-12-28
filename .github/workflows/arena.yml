@@ -30,11 +30,20 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags origin "+refs/pull/${PR}/head:refs/arena/entry"
-          player="$(python3 arena/accept_entry.py "$BASE" refs/arena/entry)"
+          player=""
+          # the base branch has no Arena before the pull request that adds it
+          if [ -f arena/accept_entry.py ]; then
+            player="$(python3 arena/accept_entry.py "$BASE" refs/arena/entry)"
+          fi
+          if [ -z "$player" ]; then
+            echo "Not scored: this is not a one-player entry. An entry changes only arena/players/<name>.py." >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "player=${player}" >> "$GITHUB_OUTPUT"
       - name: Get the container image
+        if: steps.entry.outputs.player != ''
         run: docker pull -q "$(python3 -c 'import sys; sys.path.insert(0, "arena"); import score; print(score.IMAGE)')"
       - name: Score without a network
+        if: steps.entry.outputs.player != ''
         shell: bash # turns on pipefail, so a crash in score.py is not hidden by tee
         env:
           PLAYER: ${{ steps.entry.outputs.player }}

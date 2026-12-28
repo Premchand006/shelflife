@@ -59,6 +59,16 @@ def stop(process, container):
     process.kill()
 
 
+def check_docker():
+    """Stop here if Docker cannot run the image. Otherwise every player would be blamed for it."""
+    try:
+        ready = subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True).returncode == 0
+    except OSError:
+        raise SystemExit("--container needs Docker, and it is not installed.") from None
+    if not ready:
+        raise SystemExit(f"Docker is not running or does not have the image. Start it, then run: docker pull {IMAGE}")
+
+
 def play(path, questions, seconds=SECONDS, container=False):
     """One player's answers, and what went wrong, if anything. Never raises because of the player."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
@@ -171,6 +181,8 @@ def main():
         if not NAME.fullmatch(n) or not path.is_file():
             raise SystemExit(f"There is no player file arena/players/{n}.py.")
     season = load(a.season)
+    if a.container:
+        check_docker()
     print(report(season, run(season, paths, container=a.container)))
 
 

@@ -1,4 +1,5 @@
-"""Take one player file from a pull request, or refuse it. Used by .github/workflows/arena.yml.
+"""Take one player file from a pull request, or refuse it. Prints the player's name, or nothing
+if the pull request changes several files and so is not an entry. Used by .github/workflows/arena.yml.
 
 Everything else, including the scoring code, comes from the base branch, so a pull request cannot
 change how it is scored.
@@ -34,8 +35,11 @@ def problem(changes, tree_line, size):
 
 def main(base, entry):
     changes = git("diff", "--name-status", "--no-renames", f"{base}...{entry}").decode().splitlines()
-    path = changes[0].partition("\t")[2] if len(changes) == 1 else ""
-    line = git("ls-tree", entry, "--", path).decode() if path else ""
+    if len(changes) != 1:  # ordinary work on the project, or a mistake: there is no one player to score
+        print(f"{len(changes)} files changed. An entry changes exactly one, arena/players/<name>.py", file=sys.stderr)
+        return
+    path = changes[0].partition("\t")[2]
+    line = git("ls-tree", entry, "--", path).decode()
     size = int(git("cat-file", "-s", f"{entry}:{path}")) if line else 0
     if why := problem(changes, line, size):
         raise SystemExit(f"This is not an Arena entry: {why}.")

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,10 +39,13 @@ def need(ok, why):
 
 
 def tests():
-    r = run(sys.executable, "-m", "pytest")
-    last = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-300:]
-    need(r.returncode == 0, last)
-    return last
+    """Every test file, in 4 groups at the same time. The files do not depend on each other."""
+    files = sorted((ROOT / "tests").glob("test_*.py"))
+    with ThreadPoolExecutor(4) as pool:
+        runs = list(pool.map(lambda k: run(sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *files[k::4]), range(4)))
+    ends = [(r.stdout.strip() or r.stderr[-300:] or "no output").splitlines()[-1] for r in runs]
+    need(all(r.returncode == 0 for r in runs), " | ".join(ends))
+    return f"{sum(int(re.search(r'([0-9]+) passed', e)[1]) for e in ends)} passed in {len(files)} files ({' | '.join(ends)})"
 
 
 def demo():
@@ -164,14 +168,22 @@ CHECKS = [("Full test suite", tests), ("Quick, quiet demo", demo), ("save then c
           ("README result table", readme)]
 
 
+def attempt(check):
+    try:
+        return "PASS", check()
+    except Exception as exc:  # a check that breaks is a check that fails
+        return "FAIL", f"{type(exc).__name__}: {exc}"
+
+
 def main():
+    timed = attempt(demo)  # alone, because it is timed
     failed = 0
-    for k, (name, check) in enumerate(CHECKS, 1):
-        try:
-            word, evidence = "PASS", check()
-        except Exception as exc:  # a check that breaks is a check that fails
-            word, evidence, failed = "FAIL", f"{type(exc).__name__}: {exc}", failed + 1
-        print(f"{word} {k:>2}. {name}: {' '.join(str(evidence).split())}", flush=True)
+    with ThreadPoolExecutor(4) as pool:
+        results = [None if check is demo else pool.submit(attempt, check) for _, check in CHECKS]
+        for k, ((name, _), result) in enumerate(zip(CHECKS, results), 1):
+            word, evidence = result.result() if result else timed
+            failed += word == "FAIL"
+            print(f"{word} {k:>2}. {name}: {' '.join(str(evidence).split())}", flush=True)
     print(f"{len(CHECKS) - failed} of {len(CHECKS)} checks passed.")
     return int(failed > 0)
 

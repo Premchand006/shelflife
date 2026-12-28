@@ -116,8 +116,14 @@ def test_saving_twice_gives_the_same_circuits(saved, hist, tmp_path):
 def test_unfinished_proof_and_short_history_give_not_sure(saved, hist, monkeypatch):
     early = bundle.make(benchmark("bv-6")[0], hist, 2)
     a, _ = bundle.check(early, hist, 5)
-    assert a.answer == "NOT SURE" and "Only 6 days" in a.reason
-    assert "days of chip history" not in bundle.check(early, hist, 6)[0].reason
+    assert a.answer == "NOT SURE" and "only 6 of the last 14 days" in a.reason
+    assert "published new data" not in bundle.check(early, hist, 6)[0].reason
+    # a chip that goes silent keeps its old values, and these are not history
+    silent = copy.copy(hist)
+    silent.published = hist.published.copy()
+    silent.published[201:214] = False
+    a, _ = bundle.check(bundle.read_bundle(saved), silent, 214)
+    assert a.answer == "NOT SURE" and "only 1 of the last 14 days" in a.reason
     monkeypatch.setattr(bundle, "prove", lambda *a, **k: (False, "no_information"))
     a, new = bundle.check(bundle.read_bundle(saved), hist, 214)
     assert a.answer == "NOT SURE" and "could not be proven" in a.reason and new is None
@@ -327,3 +333,39 @@ def test_missing_data_is_explained(tmp_path):
     r = subprocess.run([sys.executable, "-m", "shelflife.cli", "save", str(tmp_path / "ok.qasm"), "--chip",
                         "ibm_kingston", "-o", str(tmp_path / "x")], capture_output=True, text=True, env=os.environ | {"SHELFLIFE_DATA": str(tmp_path)})
     assert r.returncode == 2 and "Traceback" not in r.stderr and "fetch --latest" in r.stderr
+
+
+def test_out_never_fails_silently(saved, tmp_path, capsys, monkeypatch):
+    out = tmp_path / "new.shelf"
+    assert run("check", saved, "--day", 214, "--json", "--out", out) == 0 and out.exists()
+    capsys.readouterr()
+    out.unlink()
+
+    def fail(*a):
+        raise InputError("no luck")
+    monkeypatch.setattr(bundle, "make", fail)
+    assert run("check", saved, "--day", 214, "--json", "--out", out) == 1
+    said = capsys.readouterr()
+    assert json.loads(said.out)["no_new_version"] == "no luck" and "nothing was saved" in said.err and not out.exists()
+
+
+def test_a_comment_does_not_change_the_version(tmp_path):
+    path = tmp_path / "c.qasm"
+    text = qasm2.dumps(benchmark("bv-6")[0])
+    path.write_text("// converted from OPENQASM 3.0\n" + text)
+    assert bundle.read_circuit(path).num_qubits == benchmark("bv-6")[0].num_qubits
+
+
+@pytest.mark.parametrize("answer", [b"<html>busy</html>", b"[]", b"{}"])
+def test_an_unexpected_reply_is_explained(answer, monkeypatch):
+    monkeypatch.setattr(fetch.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(answer))
+    with pytest.raises(fetch.DataError, match="Hugging Face"):
+        fetch.newest_revision()
+
+
+def test_proof_works_without_stderr(monkeypatch):
+    def closed(fd):
+        raise OSError("bad file descriptor")
+    monkeypatch.setattr("shelflife.circuits.os.dup", closed)
+    qc = benchmark("bv-6")[0]
+    assert prove(qc, qc.copy())[0]

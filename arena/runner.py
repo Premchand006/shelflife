@@ -50,7 +50,7 @@ def main(path):
 
     guard([])
     try:
-        player = types.ModuleType("player")
+        player = sys.modules["player"] = types.ModuleType("player")  # dataclasses look it up there
         exec(compile(source, "player.py", "exec"), player.__dict__)
         decide = player.decide
         reply("ready")

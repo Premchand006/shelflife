@@ -215,7 +215,12 @@ def _quiet_stderr():
         return
     if sys.stderr is not None:
         sys.stderr.flush()
-    saved, sink = os.dup(2), os.open(os.devnull, os.O_WRONLY)
+    try:
+        saved = os.dup(2)
+    except OSError:  # started without a stderr, so there is nothing to hide
+        yield
+        return
+    sink = os.open(os.devnull, os.O_WRONLY)
     os.dup2(sink, 2)
     try:
         yield

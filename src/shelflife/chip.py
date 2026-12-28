@@ -173,6 +173,10 @@ class ChipHistory:
             val[np.isinf(val)] = np.nan
             return val
 
+        # days with a new gate or readout value; the grids below carry old values forward
+        self.published = np.zeros(self.n_days, bool)
+        self.published[df.i[~df.family.isin(("T1", "T2"))].unique()] = True
+
         cz = df[df.family == "cz_error"]
         self.edges = np.array(sorted(set(zip(cz.a, cz.b))), dtype=int)
         lookup = {tuple(e): k for k, e in enumerate(self.edges.tolist())}

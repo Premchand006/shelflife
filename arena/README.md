@@ -93,7 +93,7 @@ Change no other file.
 
 - In the repository settings, require approval for workflow runs from first-time contributors. Read the player file before you approve a run.
 - The workflow uses `pull_request`, never `pull_request_target`. It has no secrets and a read-only token. The scoring code comes from the base branch, and the player runs in a container without a network.
-- `python arena/score.py` on your own computer uses a simple guard, not a full sandbox. Read a stranger's file before you run it, or use `--container` with Docker.
+- `python arena/score.py` on your own computer uses a simple guard, not a full sandbox. Read a stranger's file before you run it, or use `--container` with Docker. The first time, it tells you which image to pull.
 - Build a season when its data is complete:
   ```
   uv run shelflife fetch --latest

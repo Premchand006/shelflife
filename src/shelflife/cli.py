@@ -44,6 +44,12 @@ def save(a):
     print(f"Saved to {a.out}. Next: shelflife check {a.out}")
 
 
+def bad_output(out, answer):
+    """`--out` was asked for but could not be done. Code 1, so no script goes on with an older file."""
+    print(f"shelflife: nothing was saved to {out}: {answer.no_new_version}.", file=sys.stderr)
+    raise SystemExit(1)
+
+
 def check(a):
     from . import bundle, fetch
     try:
@@ -60,14 +66,18 @@ def check(a):
         bad_input(f"{exc}.")
     if a.json:
         print(json.dumps(answer.to_dict(), indent=1))
+        if a.out and not new:
+            bad_output(a.out, answer)
         return
     print(f"{answer.answer}: {answer.reason}")
     if answer.warning:
         print(answer.warning)
     print(f"Chip: {answer.chip}. Answer for: {answer.date}. Compiled on: {answer.compiled_on}. "
           f"Newest data here: {answer.data_date}.")
-    if a.out:
-        print(f"Saved the new version to {a.out}." if new else "No new version was saved.")
+    if a.out and not new:
+        bad_output(a.out, answer)
+    elif a.out:
+        print(f"Saved the new version to {a.out}.")
     else:
         print(f"Next: {answer.next_step}")
 

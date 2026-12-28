@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import zipfile
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -72,9 +73,11 @@ def read_circuit(path: Path) -> QuantumCircuit:
         qc = load_qpy(data, path.name)
     else:
         text = attempt(lambda: data.decode("utf-8-sig"), f"{path.name} is neither text nor QPY")
-        if "OPENQASM 3" in text:
+        # the version statement comes first; a comment may name another version
+        version = re.match(r"\s*OPENQASM\s+([23])\b", re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S))
+        if version and version[1] == "3":
             qc = attempt(lambda: load_qasm3(text), f"{path.name} is not valid OpenQASM 3")
-        elif "OPENQASM 2" in text:
+        elif version:
             # no include path: a circuit file must not pull in other files
             qc = attempt(lambda: qasm2.loads(text, include_path=(),
                                              custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS),
@@ -182,9 +185,8 @@ def broken_part(c: QuantumCircuit, h: ChipHistory, day: int) -> str | None:
 
 
 def history_days(h: ChipHistory, day: int) -> int:
-    """Days of data up to and including `day`, at most WINDOW."""
-    rows = h.cz[max(0, day - WINDOW + 1):day + 1]
-    return int(np.isfinite(rows).any(axis=1).sum())
+    """How many of the last WINDOW days, up to and including `day`, brought new gate or readout data."""
+    return int(h.published[max(0, day - WINDOW + 1):day + 1].sum())
 
 
 # ---------------------------------------------------------------------- bundles
@@ -266,6 +268,7 @@ class Answer:
     score_old: float | None = None  # chance that no gate or readout fails, on the 14-day median
     score_new: float | None = None
     warning: str | None = None
+    no_new_version: str | None = None  # why there is no circuit for this day, if one was asked for
 
     def to_dict(self):
         return asdict(self)
@@ -300,6 +303,7 @@ def check(b: Bundle, h: ChipHistory, day: int | None = None, today: date | None 
             answer.warning = f"The newest data here is {age} days old. Run `shelflife fetch --latest`."
         if age > TOO_OLD:
             answer.warning = None  # the reason already says it
+            answer.no_new_version = "the data is too old"
             found = finish("NOT SURE", f"The newest data here is {age} days old, too old to judge today's chip.")
             answer.next_step = "Run `shelflife fetch --latest` and check again, or choose a past day with --day or --date."
             return found
@@ -311,7 +315,7 @@ def check(b: Bundle, h: ChipHistory, day: int | None = None, today: date | None 
     try:
         new = make(b.original, h, day)
     except InputError as exc:
-        why_not = str(exc)
+        why_not = answer.no_new_version = str(exc)
     if broken:
         return finish("RECOMPILE", f"On this day {broken} is reported as broken, and your circuit uses it.", new)
     if new is None:
@@ -321,9 +325,9 @@ def check(b: Bundle, h: ChipHistory, day: int | None = None, today: date | None 
         return finish("NOT SURE", "The saved compiled circuit could not be proven to do the same job as the "
                                   f"original ({why.replace('_', ' ')}).", new)
     if (days := history_days(h, day)) < MIN_HISTORY:
-        return finish("NOT SURE", f"Only {days} days of chip history exist for this day, and the rule needs "
-                                  f"at least {MIN_HISTORY}.", new)
-    recent = rates(h, day, WINDOW)
+        return finish("NOT SURE", f"The chip published new data on only {days} of the last {WINDOW} days, and the "
+                                  f"rule needs at least {MIN_HISTORY}.", new)
+    recent, days = rates(h, day, WINDOW), min(WINDOW, day + 1)
     old_score, new_score = score(b.compiled, recent), score(new.compiled, recent)
     answer.score_old, answer.score_new = round(old_score, 6), round(new_score, 6)
     name = decide(new_score - old_score)
