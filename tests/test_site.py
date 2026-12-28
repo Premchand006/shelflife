@@ -155,3 +155,23 @@ def test_beginner_issues_are_complete():
     for f in files:
         body = f.read_text(encoding="utf-8")
         assert all(x in body for x in ("**Goal.**", "**Files to touch**", "**Finish line.**"))
+
+
+def test_facts_for_ai_engines_match_the_page():
+    import build_site
+    page = (DOCS / "index.html").read_text(encoding="utf-8")
+    facts = (DOCS / "llms.txt").read_text(encoding="utf-8")
+    assert facts == build_site.llms, "run experiments/build_site.py"
+    for question, answer in build_site.QUESTIONS:
+        assert question in page and answer in facts
+    data = json.loads(re.search(r'ld\+json">(.*?)</script>', page)[1])
+    assert data["version"] == __version__ and f'datetime="{data["dateModified"]}"' in page
+    assert (DOCS / build_site.CARD).exists()
+    for link in re.findall(r"\]\(([^)]+)\)", facts):
+        target = local_target(DOCS / "llms.txt", link)
+        assert target is None or target.exists(), link
+
+
+def test_no_page_shows_an_old_expiry_stamp():
+    for path in DOCS.rglob("*.html"):
+        assert "best before" not in path.read_text(encoding="utf-8").lower()

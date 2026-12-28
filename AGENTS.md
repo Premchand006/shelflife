@@ -34,7 +34,7 @@ Never change, regenerate or delete these:
 9. Call QCEC with `parallel=False`. The parallel mode has crashed this project.
 10. Write plain English: short sentences, no hype.
 
-Generated files: change the script, not the output. `docs/index.html` comes from `experiments/build_site.py`, `docs/scoreboard.html` from `experiments/build_scoreboard.py`, `docs/play/cases.json` from `experiments/build_game.py`, and `docs/preprint.md` and the marked blocks in `README.md` and `docs/launch.md` from `experiments/build_text.py`.
+Generated files: change the script, not the output. `docs/index.html` and `docs/llms.txt` come from `experiments/build_site.py`, `docs/scoreboard.html` from `experiments/build_scoreboard.py`, `docs/play/cases.json` from `experiments/build_game.py`, and `docs/preprint.md` and the marked blocks in `README.md` and `docs/launch.md` from `experiments/build_text.py`.
 
 To write an Arena player, follow [arena/README.md](arena/README.md) and change only your own file.
 

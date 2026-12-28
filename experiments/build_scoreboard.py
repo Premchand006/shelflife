@@ -82,7 +82,8 @@ css = """
 .legend li { display: flex; align-items: center; gap: .5rem; margin: 0; }
 table { min-width: 54rem; } thead th { white-space: nowrap; } tbody th { min-width: 13rem; } td { white-space: nowrap; }
 """
-html = head(title, desc, SITE + "scoreboard.html", css=CSS + css) + f"""<body>
+extra = f'<meta property="og:image" content="{SITE}assets/keep-or-recompile.png">\n<meta name="twitter:card" content="summary_large_image">\n'
+html = head(title, desc, SITE + "scoreboard.html", css=CSS + css, extra=extra) + f"""<body>
 <main>
 {nav()}
 <header class="hero">

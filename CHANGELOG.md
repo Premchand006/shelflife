@@ -1,11 +1,12 @@
 # Changelog
 
-## 0.2.0 (27 December 2026)
+## 0.2.0 (28 December 2026)
 
 One question: keep a compiled circuit, or recompile it today?
 
 - `shelflife save` and `shelflife check` answer KEEP, RECOMPILE or NOT SURE for your own circuit.
 - `shelflife fetch --latest` gets the newest chip data and keeps it apart from the pinned file.
+- The project page answers common questions, and `docs/llms.txt` gives the same facts as plain text.
 - The rule was locked under the tag `decide-locked`, then tested once on `ibm_fez`. It passed narrowly. See the README for the result and its limits.
 - A README badge and a GitHub Action.
 - A compiler scoreboard, a browser game and the Arena, a leaderboard for small decision functions.

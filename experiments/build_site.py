@@ -1,14 +1,17 @@
 """Write the project page, docs/index.html, from the saved results. No scripts, no trackers."""
 import json
 import re
+from datetime import date
 from html import escape
 
 import build_text as text
 from page import CREDIT, REPO, SITE, head, nav
+from shelflife import __version__
 from shelflife.chip import ROOT
 from shelflife.strip import BLUE, GRID, INK, LOOK, MUTED, ORANGE, strip
 
 RES = ROOT / "results"
+CARD = "assets/keep-or-recompile.png"  # made by experiments/build_card.py
 read = lambda n: json.loads((RES / n).read_text(encoding="utf-8"))
 final, certs, phase2, tuning, llm = (read(n + ".json") for n in ("final", "demo", "phase2", "tuning", "llm_arm"))
 DAYS = final["shelf_life_days"]
@@ -128,17 +131,41 @@ decision_rows = "".join(
     f'<tr{" class=ours" if k == "rule" else ""}><th scope="row">{escape(name)}</th>{"".join(f"<td>{c}</td>" for c in cs)}</tr>'
     for k, name, cs in text.rows(text.F))
 title = "ShelfLife: keep your compiled quantum circuit, or recompile it?"
+released = re.search(r'date-released: "?([0-9-]+)', (ROOT / "CITATION.cff").read_text(encoding="utf-8"))[1]
+day_text = f"{date.fromisoformat(released).day} {date.fromisoformat(released):%B %Y}"
+chips = [*text.tuning["chips"], *text.final["chips"]]
+DEFINITION = ("ShelfLife is a free, open-source Python tool that tells you whether to keep a compiled quantum circuit or "
+              "recompile it today.")
+rule_ = text.locked["rule"]
+QUESTIONS = [  # shown on the page and in llms.txt; every number comes from a results file
+    ("Should you always recompile a quantum circuit on the newest calibration data?",
+     f"Not always. {text.HEADLINE.replace('the rule hurt', 'recompiling only when ShelfLife said so hurt')} Always recompiling still had the higher average gain, {text.AVERAGE['always']:.2f} points against "
+     f"{text.AVERAGE['rule']:.2f}, so ShelfLife is for people who want to avoid harm."),
+    ("When does ShelfLife say to recompile?",
+     f"ShelfLife says RECOMPILE when the new circuit's estimated success is more than {100 * rule_['margin']:.1f} percentage points higher, "
+     f"judged on the median error rates of the last {rule_['window_days']} days. It also says so when the chip reports a part of the old "
+     "circuit as broken. A smaller gain is NOT SURE, and no gain is KEEP."),
+    ("Why can recompiling make a quantum circuit worse?",
+     "Error readings are noisy and drift from day to day. A compiler that trusts one day's reading can move a circuit to qubits that only "
+     "looked good that day."),
+    ("Which quantum chips does ShelfLife support?",
+     f"ShelfLife supports three IBM processors: {', '.join(f'`{c}`' for c in chips[:-1])} and `{chips[-1]}`. It reads OpenQASM 2, "
+     "OpenQASM 3 and Qiskit's QPY files, and needs no IBM account."),
+    ("Was ShelfLife tested on a quantum computer?",
+     "No. Every result is replayed from real IBM calibration data, from 1 February to 14 December 2026, and success is simulated from "
+     "the published error rates.")]
 desc = ("Chips change daily. ShelfLife uses two weeks of IBM calibration data to say when recompiling a quantum circuit "
         "is likely to help. Free and open source.")
-schema = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ShelfLife", "description": desc,
+schema = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ShelfLife", "description": DEFINITION,
+          "version": __version__, "datePublished": "2026-12-25", "dateModified": released, "isAccessibleForFree": True,
           "codeRepository": REPO, "url": SITE, "programmingLanguage": "Python",
-          "image": SITE + "assets/social.png", "license": "https://opensource.org/license/mit",
+          "image": SITE + CARD, "license": "https://opensource.org/license/mit",
           "author": {"@type": "Person", "name": "Prem Chand", "url": "https://github.com/Premchand006"},
           "keywords": "quantum circuit optimization, qubit layout, calibration drift, Qiskit, recompile"}
-extra = f"""<meta property="og:image" content="{SITE}assets/social.png">
+extra = f"""<meta property="og:image" content="{SITE}{CARD}">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="ShelfLife: quantum circuit improvements with an expiry date">
+<meta property="og:image:alt" content="Keep or recompile? ShelfLife checks a compiled quantum circuit against two weeks of chip data">
 <meta name="twitter:card" content="summary_large_image">
 """
 
@@ -148,9 +175,9 @@ html = head(title, desc, SITE, extra=extra, schema=schema) + f"""<body>
 <header class="hero">
 {stamp(["KEEP OR", "RECOMPILE"], "Keep or recompile")}
 <h1>Should you recompile your quantum circuit today?</h1>
-<p>A compiled circuit is tied to certain qubits, and their quality changes daily. ShelfLife looks at the last {text.locked["rule"]["window_days"]} days of chip data and answers <strong>keep</strong>, <strong>recompile</strong> or <strong>not sure</strong>.</p>
+<p>{DEFINITION} A compiled circuit is tied to certain qubits, and their quality changes daily. ShelfLife looks at the last {text.locked["rule"]["window_days"]} days of chip data and answers <strong>keep</strong>, <strong>recompile</strong> or <strong>not sure</strong>.</p>
 <p><a href="play/">Try it yourself in the game</a>, or <a href="#start">run it on your own circuit</a>.</p>
-<p class="note">Everything here is replayed from real IBM calibration data. Nothing here ran on a quantum computer.</p>
+<p class="note">Everything here is replayed from real IBM calibration data. Nothing here ran on a quantum computer. By <a href="https://github.com/Premchand006">Prem Chand</a>. Version {__version__}, updated <time datetime="{released}">{day_text}</time>.</p>
 </header>
 
 <section>
@@ -168,6 +195,11 @@ html = head(title, desc, SITE, extra=extra, schema=schema) + f"""<body>
 <section>
 <h2>What this does not show</h2>
 <ul>{"".join(f"<li>{bold(x)}</li>" for x in text.LIMITS)}</ul>
+</section>
+
+<section id="questions">
+<h2>Questions and answers</h2>
+{"".join(f'<h3 class="sub">{escape(q)}</h3><p>{bold(a)}</p>' for q, a in QUESTIONS)}
 </section>
 
 <section id="start">
@@ -240,12 +272,39 @@ uv run shelflife check my.shelf --day 214</code></pre>
 </html>
 """
 
+llms = f"""# ShelfLife
+
+> {DEFINITION} It uses the last {rule_["window_days"]} days of published IBM calibration data. Everything is replayed from real IBM calibration data, and nothing ran on a quantum computer.
+
+By Prem Chand. Version {__version__}, updated {day_text}. MIT licence.
+
+## Questions and answers
+
+{chr(10).join(f"### {q}{chr(10) * 2}{a}{chr(10)}" for q, a in QUESTIONS)}
+## Read before quoting the results
+
+{text.MARK}
+
+{chr(10).join("- " + x for x in text.LIMITS)}
+
+## Pages
+
+- [Project page]({SITE}): the result, its limits and a quick start
+- [Compiler scoreboard]({SITE}scoreboard.html): five ways to compile the same circuits, scored as the chip changes
+- [Game]({SITE}play/): ten real cases, keep or recompile
+- [Source code and README]({REPO})
+- [Paper draft]({REPO}/blob/main/docs/preprint.md): method, results and related work
+- [Glossary]({REPO}/blob/main/docs/glossary.md): the terms in plain words
+- [Locked test results]({REPO}/blob/main/results/decide_final.json): every decision, as JSON
+"""
+
 if __name__ == "__main__":
     docs = ROOT / "docs"
     (docs / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (docs / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", newline="\n")
-    urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ("", "play/", "scoreboard.html"))
+    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{released}</lastmod></url>" for p in ("", "play/", "scoreboard.html"))
     (docs / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/'
                                       f'schemas/sitemap/0.9">{urls}</urlset>\n', newline="\n")
+    (docs / "llms.txt").write_text(llms, encoding="utf-8", newline="\n")
     (docs / ".nojekyll").write_text("")
     print("description length", len(desc), "| title length", len(title), "| page KB", len(html) // 1024)
