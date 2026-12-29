@@ -401,3 +401,29 @@ def test_save_warns_about_old_data(tmp_path, capsys):
     assert "Warning" not in capsys.readouterr().out
     assert run("save", source, "--chip", "ibm_kingston", "-o", tmp_path / "b.shelf") == 0
     assert "Warning: The newest data here is" in capsys.readouterr().out
+
+
+def test_download_progress_shows_megabytes(tmp_path, monkeypatch, capsys):
+    class Reply(io.BytesIO):
+        def __init__(self, data, headers):
+            super().__init__(data)
+            self.headers = headers
+        def __enter__(self):
+            return self
+        def __exit__(self, *exc):
+            self.close()
+
+    data = b"x" * 4_000_000
+    monkeypatch.setattr(fetch.urllib.request, "urlopen",
+                        lambda *a, **k: Reply(data, {"Content-Length": str(len(data))}))
+    fetch.download("https://example.invalid/file", tmp_path / "out.part")
+    assert "100% (4 of 4 MB)" in capsys.readouterr().out
+
+    # No Content-Length: still works, and reports megabytes downloaded.
+    big = b"x" * 26_000_000
+    monkeypatch.setattr(fetch.urllib.request, "urlopen",
+                        lambda *a, **k: Reply(big, {}))
+    fetch.download("https://example.invalid/file", tmp_path / "out2.part")
+    out = capsys.readouterr().out
+    assert "MB downloaded" in out and "%" not in out
+    assert (tmp_path / "out2.part").stat().st_size == len(big)
