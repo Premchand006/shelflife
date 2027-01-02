@@ -33,7 +33,13 @@ def download(url: str, out: Path):
             done += len(block)
             if total and done * 4 // total > shown:
                 shown = done * 4 // total
-                print(f"  {25 * shown}%", flush=True)
+                print(f"  {25 * shown}% ({done // 1_000_000} of {total // 1_000_000} MB)",
+                      flush=True)
+            elif not total and done // 25_000_000 > shown:
+                # No Content-Length: no percentage to show, so report the
+                # megabytes downloaded so far every 25 MB instead.
+                shown = done // 25_000_000
+                print(f"  {done // 1_000_000} MB downloaded", flush=True)
     if total and done != total:
         raise DataError(f"the download stopped early, after {done:,} of {total:,} bytes")
 
